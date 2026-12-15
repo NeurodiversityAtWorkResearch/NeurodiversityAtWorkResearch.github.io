@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page_title %}{{ page_title | t }} | {% endif %}{{ edition.title }} {{ edition.year }}</title>
+  <meta name="description" content="{{ edition.meta_description | t }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/footer.css' | url }}">
+  <style>:root { --accent: {{ edition.accent_color or '#4c2e85' }}; }</style>
+  <script src="{{ '/assets/js/nav.js' | url }}" defer></script>
+  {%- block head %}{% endblock %}
+</head>
+<body class="page-{{ page_id }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% include "nav.njk" %}
+  <div class="hero">
+    <img src="{{ edition.banner_image | asset }}" alt="{{ edition.banner_alt }}">
+  </div>
+  <main id="main" class="content">
+    {{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>

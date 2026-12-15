@@ -1,0 +1,18 @@
+<section class="sponsors" aria-labelledby="sponsors-h">
+  {% if showHeading %}<h2 id="sponsors-h">{{ sponsors.heading }}</h2>{% endif %}
+  {% if sponsors.groups | hasItems %}
+    {% for g in sponsors.groups %}
+    <div class="sponsor-group sponsor-group-{{ g.style or 'standard' }}">
+      <h2 class="sponsor-group-title">{{ g.title }}</h2>
+      {% for s in g.sponsors %}
+      <div class="sponsor-row">
+        {% if s.url %}<a href="{{ s.url }}"><img src="{{ s.logo | asset }}" alt="{{ s.alt or (s.name + ' logo') }}" class="sponsor-logo"></a>
+        {% else %}<img src="{{ s.logo | asset }}" alt="{{ s.alt or (s.name + ' logo') }}" class="sponsor-logo">{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  {% elif showHeading %}
+    <p class="muted">{{ sponsors.empty_message | t }}</p>
+  {% endif %}
+</section>

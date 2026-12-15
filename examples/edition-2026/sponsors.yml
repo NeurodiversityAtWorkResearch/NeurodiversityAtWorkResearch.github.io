@@ -1,0 +1,13 @@
+heading: Sponsors
+empty_message: Sponsors - TBD
+groups:
+  - title: Founding Sponsor
+    style: featured
+    sponsors:
+      - { name: Canopy Neurodiversity Foundation, logo: /assets/media/sponsor-canopy.jpg, alt: Canopy Neurodiversity Foundation Logo }
+  - title: Professional Sponsors
+    style: standard
+    sponsors:
+      - { name: The Frist Center for Autism and Innovation, logo: /assets/media/sponsor-frist.jpg, alt: The Frist Center for Autism and Innovation Logo }
+      - { name: Ivey School of Business, logo: /assets/media/sponsor-ivey.jpg, alt: Ivey School of Business Logo }
+      - { name: Grit & Flow, logo: /assets/media/sponsor-grit-and-flow.jpg, alt: Grit & Flow Logo }

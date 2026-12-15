@@ -1,0 +1,52 @@
+Archived copy of the 2023 Neurodiversity at Work Research Workshop/Conference web site.
+Source: Internet Archive (Wayback Machine) snapshot 20251104000053.
+Original addresses:
+https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/
+
+Pages saved:
+  index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/
+  overview/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/overview/
+  agenda/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/agenda/
+  submissions/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/submissions/
+  registration/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/registration/
+  sponsorship/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/sponsorship/
+  workshop-location-hotel/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/workshop-location-hotel/
+  keynote-speaker-panelist-bios/index.html  <-  https://sites.uw.edu/neurodiversity/conferences-workshops-trainings/neurodiversity-at-work-research-workshop/keynote-speaker-panelist-bios/
+
+Supporting files saved: 218
+Problems:
+MISSING https://sites.uw.edu/neurodiversity/files/2024/04/ndbanner2-ea2f2c389e3f049d-1024x614.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/02/image004-300x61.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/04/ND-Workshop-Icons-100-×-50-px-9.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/04/ND-Workshop-Icons-100-×-50-px-10.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/04/ND-Workshop-Icons-100-×-50-px-11.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/04/ND-Workshop-Icons-100-×-50-px-12.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/ND-Workshop-Icons-100-×-50-px-13.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/03/Frist-Center-for-Autism-and-Innovation-1536x266.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/03/ILR_YangTan_Institute_Positive-1536x353.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/TheHowSkills_Logo-TM-RGB-768x146.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/fonts/encodesanscondensed-400-regular-webfont.svg#encodesanscondensed-400-regular-webfont {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/images/breadcrumb-gradient.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/images/arrows-2x.png {'err': 404}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/images/carousel-sprite.png?5 {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/images/carousel-sprite-2x.png?5 {'err': 404}
+MISSING https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkWVIexpER.woff {'err': 'giveup'}
+MISSING https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjWVIexpER.woff {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/ie/img/uw-sprite.png {'err': 404}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/ie/img/mag.png {'err': 404}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/ie/img/quick.png {'err': 404}
+MISSING https://sites.uw.edu/neurodiversity/wp-content/themes/uw-2014/assets/ie/img/search.png {'err': 404}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/andrewbeg-768x995.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/kate-headshot-150x150.png {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/Dave-1.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/Dave-1-1536x1127.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/Kathy-Dow-Burger_profile-683x1024.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/image0-768x1024.jpeg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/tpr-blended-2.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/J.-Riddle-Headshot-3-3.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/J.-Riddle-Headshot-3-3-1502x1536.jpg {'err': 'giveup'}
+MISSING https://sites.uw.edu/neurodiversity/files/2023/06/biopic-205x300.jpg {'err': 'giveup'}
+
+Later edits: the Workshop Home page was removed and the Overview page now serves as index.html (the overview/ folder was deleted); the Workshop Home button, UW/WordPress header, menus, search box and footers were removed.
+
+The Keynote Speaker & Panelist Bios page and its button were also removed, along with the "(Read ... bio here)" links on the agenda that pointed to it.

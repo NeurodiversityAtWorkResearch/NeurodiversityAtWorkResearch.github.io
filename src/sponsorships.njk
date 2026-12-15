@@ -1,0 +1,29 @@
+---
+layout: base.njk
+page_id: sponsorships
+slug: sponsorships.html
+page_title: Sponsorships
+---
+<div class="prose">{{ sponsorships.intro | md | safe }}</div>
+
+{% set showHeading = false %}
+{% include "sponsors.njk" %}
+
+{% if sponsorships.show_levels != false and sponsorships.levels | hasItems %}
+<h2>{{ sponsorships.levels_heading }}</h2>
+{% if sponsorships.levels_note %}<p class="muted">{{ sponsorships.levels_note | t }}</p>{% endif %}
+<div class="table-scroll">
+<table class="levels">
+  <thead><tr><th scope="col">Level &amp; Amount</th><th scope="col">Supports</th><th scope="col">Recognition</th></tr></thead>
+  <tbody>
+    {% for l in sponsorships.levels %}
+    <tr>
+      <th scope="row"><span class="level-name">{{ l.name }}</span><br>{{ l.amount }}</th>
+      <td data-label="Supports">{% if l.limit %}<strong>{{ l.limit }}</strong><br>{% endif %}{{ l.supports }}</td>
+      <td data-label="Recognition"><ul>{% for b in l.benefits %}<li>{{ b | mdInline | safe }}</li>{% endfor %}</ul></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}

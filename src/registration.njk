@@ -1,0 +1,47 @@
+---
+layout: base.njk
+page_id: registration
+slug: registration.html
+page_title: Registration
+---
+{% set alertData = registration.alert %}
+{% include "alert.njk" %}
+<div class="prose">{{ registration.intro | md | safe }}</div>
+
+{% if registration.register_url %}
+<p class="cta"><a class="button" href="{{ registration.register_url }}">{{ registration.register_button_label or "Register now" }}</a></p>
+{% endif %}
+
+{% if registration.fees | hasItems %}
+<h2>{{ registration.fees_heading | t }}</h2>
+<div class="prose">{{ registration.fees_intro | md | safe }}</div>
+<div class="table-scroll">
+<table class="fees">
+  <thead><tr><th scope="col">Registration</th><th scope="col">Deadline</th><th scope="col">Details</th></tr></thead>
+  <tbody>
+    {% for f in registration.fees %}
+    <tr>
+      <th scope="row">{{ f.category }}{% if f.price %} {{ f.price }}{% endif %}</th>
+      <td data-label="Dates">{{ f.deadline | t }}</td>
+      <td data-label="Details">{{ f.description | t }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if registration.fees_footnote %}<div class="prose fees-footnote">{{ registration.fees_footnote | md | safe }}</div>{% endif %}
+{% endif %}
+
+{% for s in registration.sections %}
+<section class="block">
+  <h2>{{ s.heading | t }}</h2>
+  <div class="prose">{{ s.body | md | safe }}</div>
+</section>
+{% endfor %}
+
+{% if registration.show_cochairs_contact %}
+<h2>Neurodiversity at Work Research Conference Co-Chairs</h2>
+<div class="prose">
+  {% for p in committee.cochairs %}<p>{{ p.name }} (<a href="mailto:{{ p.email }}">{{ p.email }}</a>), {{ p.affiliation }}</p>{% endfor %}
+</div>
+{% endif %}

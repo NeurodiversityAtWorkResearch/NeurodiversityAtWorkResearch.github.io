@@ -1,0 +1,30 @@
+{# Renders a list of content blocks (used by the Location page). Variable: blocks #}
+{% for b in blocks %}
+  {% if b.type == "text" %}
+    <section class="block block-text">
+      {% if b.heading %}<h2 class="block-heading" id="{{ b.heading | slug }}">{{ b.heading | t }}</h2>{% endif %}
+      <div class="prose">{{ b.body | md | safe }}</div>
+    </section>
+  {% elif b.type == "figure" %}
+    <figure class="block block-figure">
+      <img src="{{ b.image | asset }}" alt="{{ b.alt }}">
+      {% if b.caption %}<figcaption>{{ b.caption | mdInline | safe }}</figcaption>{% endif %}
+    </figure>
+  {% elif b.type == "video" %}
+    <div class="block block-video">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ b.youtube_id }}" title="{{ b.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+  {% elif b.type == "hotels" %}
+    <section class="block block-hotels">
+      {% if b.heading %}<h2 class="block-heading" id="{{ b.heading | slug }}">{{ b.heading | t }}</h2>{% endif %}
+      {% if b.intro %}<div class="prose">{{ b.intro | md | safe }}</div>{% endif %}
+      {% for h in b.hotels %}
+      <article class="hotel">
+        <h3>{% if h.url %}<a href="{{ h.url }}">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</h3>
+        {% if h.description %}<div class="prose">{{ h.description | md | safe }}</div>{% endif %}
+        {% if h.address or h.phone %}<p class="hotel-contact">{% for line in h.address | lines %}{{ line }}<br>{% endfor %}{{ h.phone }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endfor %}

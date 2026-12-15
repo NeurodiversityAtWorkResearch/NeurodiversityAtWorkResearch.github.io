@@ -1,0 +1,14 @@
+<section class="cochairs" aria-labelledby="cochairs-h">
+  <h2 id="cochairs-h" class="cochairs-title">Conference Co-Chairs</h2>
+  <ul class="cochairs-row">
+    {% for p in committee.cochairs %}
+    <li class="cochair-card">
+      <a href="{{ p.url }}" class="cochair-photo-link" aria-label="{{ p.name }}, profile page">
+        <img src="{{ p.photo | asset }}" alt="{{ p.name }}" class="cochair-photo">
+      </a>
+      <p class="cochair-name">{{ p.name }}</p>
+      <p class="cochair-affil">{{ p.affiliation }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

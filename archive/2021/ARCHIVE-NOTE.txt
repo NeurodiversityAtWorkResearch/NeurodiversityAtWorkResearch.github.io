@@ -1,0 +1,15 @@
+Archived copy of the 2021 Neurodiversity at Work Research Workshop/Conference web site.
+Source: the live original site, downloaded on 2026-12-15 (replaces an earlier Internet Archive copy). JavaScript kept; Microsoft tracking/consent scripts, the Microsoft top navigation bar and the Microsoft footer (Follow us: ...) were removed. Embedded YouTube videos load from YouTube.
+Original addresses:
+https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/
+
+Pages saved:
+  index.html  <-  https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/
+  program/index.html  <-  https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/program/
+  submissions/index.html  <-  https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/submissions/
+  high-school-autism-and-inclusion-contest/index.html  <-  https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/high-school-autism-and-inclusion-contest/
+  music-performance/index.html  <-  https://www.microsoft.com/en-us/research/event/third-autism-at-work-research-workshop/music-performance/
+
+Supporting files saved: 81
+Problems:
+MISSING https://www.microsoft.com/en-us/research/wp-content/themes/microsoft-research-theme/assets/fonts/MWFMDL2.svg {'err': 404}

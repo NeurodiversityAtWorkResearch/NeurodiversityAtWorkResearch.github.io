@@ -1,0 +1,65 @@
+---
+layout: base.njk
+page_id: program
+slug: program.html
+page_title: Program
+---
+{% set alertData = program.alert %}
+{% include "alert.njk" %}
+<h2>{{ program.heading | t }}</h2>
+{% if program.intro %}<div class="prose">{{ program.intro | md | safe }}</div>{% endif %}
+
+{% if program.days | hasItems %}
+  {% for day in program.days %}
+  <section class="program-day">
+    {% if not loop.first %}<hr class="program-day-divider">{% endif %}
+    <h2 class="program-day-title">{{ day.label }}</h2>
+    {% if day.date %}<h3>{{ day.date | longDate }}</h3>{% endif %}
+    {% for g in day.groups %}
+      {% if g.title %}<h3 class="group-title">{{ g.title }}</h3>{% endif %}
+      {% if g.notice %}<p class="notice">{{ g.notice }}</p>{% endif %}
+      <div class="table-scroll">
+      <table class="program-schedule">
+        <thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Room</th></tr></thead>
+        <tbody>
+          {% for r in g.rows %}
+          <tr>
+            <td data-label="Time">{{ r.time }}</td>
+            <td data-label="Session">{{ r.session | md | safe }}</td>
+            <td data-label="Room">{{ r.room }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    {% endfor %}
+    {% if day.keynote %}
+    {% set k = day.keynote %}
+    <aside class="keynote">
+      <img src="{{ k.photo | asset }}" alt="{{ k.photo_alt or k.name }}" class="keynote-photo">
+      <div class="keynote-body">
+        <h2 class="keynote-name">{{ k.name }}</h2>
+        {% if k.subtitle %}<p class="keynote-subtitle">{{ k.subtitle }}</p>{% endif %}
+        {{ k.bio | md | safe }}
+      </div>
+    </aside>
+    {% endif %}
+  </section>
+  {% endfor %}
+{% else %}
+  <div class="prose"><p>{{ program.coming_soon | t }}</p></div>
+{% endif %}
+
+{% for s in program.paper_sessions %}
+<section class="paper-session">
+  <h2>{{ s.title }}</h2>
+  {% for t in s.tracks %}
+  <h3>{{ t.title }}{% if t.minutes %} ({{ t.minutes }} min){% endif %}</h3>
+  <ul class="papers">
+    {% for p in t.papers %}
+    <li><strong>{{ p.title }}</strong><br>{{ p.authors }}</li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endfor %}

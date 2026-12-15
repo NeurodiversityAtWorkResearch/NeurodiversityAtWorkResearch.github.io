@@ -1,0 +1,36 @@
+# One-click yearly rollover for a trained organizer: GitHub > Actions > "Start next edition" > Run workflow.
+# Freezes the finished edition into archive/<old year>/ and resets content/ for the next one,
+# on a new branch so nothing goes live until someone reviews and merges it.
+name: Start next edition
+on:
+  workflow_dispatch:
+    inputs:
+      finished_year:
+        description: "Year that just finished (frozen into archive/), e.g. 2027"
+        required: true
+      next_year:
+        description: "Year to start, e.g. 2028"
+        required: true
+permissions:
+  contents: write
+jobs:
+  rollover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run freeze -- "${{ inputs.finished_year }}"
+      - run: npm run new-edition -- "${{ inputs.next_year }}"
+      - name: Push branch
+        run: |
+          git config user.name "NWRC rollover bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "edition-${{ inputs.next_year }}"
+          git add -A
+          git commit -m "Archive ${{ inputs.finished_year }} and start ${{ inputs.next_year }}"
+          git push origin "edition-${{ inputs.next_year }}"
+      - run: echo "Open a pull request from branch edition-${{ inputs.next_year }}, review it, then merge. See docs/YEARLY-CHECKLIST.md." >> "$GITHUB_STEP_SUMMARY"

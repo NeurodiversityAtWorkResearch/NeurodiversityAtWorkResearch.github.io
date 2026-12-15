@@ -1,0 +1,23 @@
+# EDITION: the facts about this year's conference. Typed once here, used everywhere on the site.
+year: "2027"
+ordinal: 9th
+title: Neurodiversity at Work Research Conference
+short_title: NWRC 2027
+# "upcoming" = normal. "over" = adds a "This Year's Conference is Over" notice on the Overview page.
+status: upcoming
+start_date: 2027-06-21
+end_date: 2027-06-23
+host_institution: University of Maryland
+venue_name: the University of Maryland campus
+city: College Park
+state: Maryland
+country: USA
+contact_email: info@ndatworkresearch.org
+# Colour for headings, buttons and the active menu tab (the 2027 banner is maroon).
+accent_color: "#661109"
+banner_image: /assets/media/banner.jpg
+banner_alt: "Illustration of the Washington, D.C. area skyline and the University of Maryland campus. Text: 9th Neurodiversity at Work Research Conference, June 21-23, 2027, University of Maryland, College Park, MD."
+meta_description: Information about the {{ordinal}} Neurodiversity at Work Research Conference, taking place in {{city}}, {{state}}.
+# Extra sentences shown after the automatic "will be held in person at ... from ..." sentence.
+format_details: |
+  Pre-conference workshops and events will be held on June 21, 2027. The main conference will begin in the evening on June 21 and continue through June 23.

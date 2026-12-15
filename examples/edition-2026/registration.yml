@@ -1,0 +1,43 @@
+alert:
+  text: "Regular Registration Window Closing: June 11, 2026 @5pm PDT"
+  style: warning
+intro: |
+  We cordially invite you to join us for the {{ordinal}} Neurodiversity at Work Research Conference, co‑sponsored by the University of Washington, Carnegie Mellon University, and the University of Maryland.
+
+  This year's conference is hosted by the University of Washington Institute for Neurodiversity and Employment. We are looking forward to welcoming you to our beautiful campus!
+register_button_label: Register now
+register_url: ""
+fees_heading: Registration Types and Pricing
+fees_intro: |
+  The conference is self-sustaining and depends largely on registration fees and sponsorships.
+
+  There are several types of registration options:
+fees:
+  - { category: Early Academic/Professional Registration, price: $200, deadline: "5:00 PM PDT April 30, 2026", description: Take advantage of discounted rates of $200 by registering before }
+  - { category: Regular Academic/Professional Registration, price: $250, deadline: "April 30, 2026, to June 11, 2026 (5:00 PM PDT)", description: Register during the regular period for the standard rate. Secure your participation before the late fees apply. }
+  - { category: Late Academic/Professional Registration, price: $325, deadline: "June 11, 2026, until the conference date", description: Late registration is available. Please note that a late registration fee will apply. }
+  - { category: Student Registration, price: $75, deadline: "Until June 11, 2026 (5:00 PM PDT)", description: The student fee applies until the deadline. A late student fee of $125 applies after this date. }
+  - { category: Conference Social Dinner Event, price: $50, deadline: N/A, description: The Social Dinner Event is available for an additional fee and includes dinner at a local venue. }
+fees_footnote: |
+  To receive the discount, students are required to electronically submit a letter from their institution or advisor to certify their status as an active full-time student during the registration process. Note that Active Full-time Students are those who are enrolled in the university and therefore pursuing a higher education degree.
+
+  **Scholarships are now closed.**
+sections:
+  - heading: Registration Fee Coverage
+    body: |
+      The full conference registration fee covers your attendance at all conference sessions, morning coffee and light breakfast snacks, two lunches, and refreshment breaks. **The conference DOES NOT provide dinner**. If you have specific dietary needs, please share this information with us during the conference registration process.
+  - heading: Scholarship Applications are **Now Closed**
+    body: |
+      Each year, we hope to attract and support junior scholars and scholars from low-resourced institutions to participate in the Neurodiversity at Work Research Conference. We provide travel scholarships based on need. The number of scholarships and their dollar amount (between $75 and $500) is dependent on the number of registrants and the amount of sponsorships we receive.
+
+      Scholarship payments will be processed after attendance at the conference.
+  - heading: "Travel & Lodging: WORLD CUP ALERT"
+    body: |
+      Travel information and lodging are detailed on our Conference Location & Hotel website. We have provided several discounted options for lodging. Please be aware that the World Cup is taking place in Seattle the weekend after the conference. Make your flight and hotel arrangements soon to get reasonable rates.
+  - heading: Methods of Payment
+    body: |
+      The Registration process is two steps. You will be asked first to complete the Google registration form and then will be asked to submit payment through our provider's online system. Accepted methods of payment are Visa, Mastercard, JB, and Discover credit cards.
+  - heading: Cancellation and Refund Policy
+    body: |
+      Cancellation is available until May 30, 2026. There is a $25 cancelation charge for processing fees. No refunds are provided after May 30, 2026. **All cancellation requests must be in writing to neurodiversity@uw.edu. Cancellation processing timeframe is 4 weeks**.
+show_cochairs_contact: true

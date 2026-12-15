@@ -1,0 +1,13 @@
+Archived copy of the 2022-live Neurodiversity at Work Research Workshop/Conference web site.
+Source: the live original site, downloaded on 2026-12-15 (replaces an earlier Internet Archive copy).
+Original addresses:
+https://www.microsoft.com/en-us/research/event/4th-annual-autism-at-work-research-workshop/
+
+Pages saved:
+  index.html  <-  https://www.microsoft.com/en-us/research/event/4th-annual-autism-at-work-research-workshop/
+  agenda/index.html  <-  https://www.microsoft.com/en-us/research/event/4th-annual-autism-at-work-research-workshop/agenda/
+  submissions/index.html  <-  https://www.microsoft.com/en-us/research/event/4th-annual-autism-at-work-research-workshop/submissions/
+
+Supporting files saved: 49
+Problems:
+MISSING https://www.microsoft.com/en-us/research/wp-content/themes/microsoft-research-theme/assets/fonts/MWFMDL2.svg {'err': 404}

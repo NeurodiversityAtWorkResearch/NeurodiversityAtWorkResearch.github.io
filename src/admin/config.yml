@@ -1,0 +1,406 @@
+# Sveltia CMS configuration: defines the forms that conference organizers see at https://ndatworkresearch.org/admin/
+# MAINTAINED BY: a developer. If you add a field here you must also use it in a template under src/.
+# Every file listed here lives in content/ and is plain YAML, so Git keeps a full history of every change.
+
+backend:
+  name: github
+  repo: OWNER/REPO        # DEVELOPER: replace with the GitHub "owner/repository" that holds this project
+  branch: main
+  commit_messages:
+    create: "Content: add {{collection}} \"{{slug}}\""
+    update: "Content: update {{collection}} \"{{slug}}\""
+    delete: "Content: delete {{collection}} \"{{slug}}\""
+    uploadMedia: "Content: upload \"{{path}}\""
+    deleteMedia: "Content: delete \"{{path}}\""
+  # DEVELOPER (optional): to let editors sign in with their GitHub account (instead of a personal access token),
+  # deploy the small "sveltia-cms-auth" OAuth worker and add:  base_url: https://your-auth-worker.example.workers.dev
+
+site_url: https://ndatworkresearch.org
+display_url: https://ndatworkresearch.org
+media_folder: content/media          # where uploaded pictures are stored in Git
+public_folder: /assets/media         # how pages refer to them
+
+collections:
+  # ----------------------------------------------------------------------------------------------------------------
+  - name: pages
+    label: "Conference pages"
+    label_singular: "Page"
+    description: "Everything you edit each year. Changes go live a minute or two after you press Save."
+    files:
+      # ---------------------------------------------------------------- Edition facts
+      - name: edition
+        label: "1. Conference facts (year, dates, place, banner)"
+        file: content/edition.yml
+        fields:
+          - { name: year, label: Year, widget: string, hint: "Example: 2027" }
+          - { name: ordinal, label: "Edition number", widget: string, hint: "Example: 9th" }
+          - { name: title, label: "Conference name", widget: string }
+          - { name: short_title, label: "Short name", widget: string, hint: "Example: NWRC 2027" }
+          - name: status
+            label: "Status"
+            widget: select
+            options:
+              - { label: "Upcoming / in progress", value: upcoming }
+              - { label: "Conference is over (adds a notice on the Overview page)", value: over }
+          - { name: start_date, label: "First day", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+          - { name: end_date, label: "Last day", widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+          - { name: host_institution, label: "Host institution", widget: string }
+          - { name: venue_name, label: "Where (as used in a sentence)", widget: string, hint: "Example: the University of Maryland campus" }
+          - { name: city, label: City, widget: string }
+          - { name: state, label: "State / region", widget: string }
+          - { name: country, label: Country, widget: string }
+          - { name: contact_email, label: "Contact e-mail", widget: string }
+          - { name: accent_color, label: "Accent color", widget: color, hint: "Used for headings, buttons and the selected menu tab. Pick one that matches the banner." }
+          - { name: banner_image, label: "Banner picture (top of every page)", widget: image }
+          - { name: banner_alt, label: "Banner description for screen readers", widget: text, hint: "Required. Repeat the words that appear in the banner picture (conference name, dates, place)." }
+          - { name: meta_description, label: "Search-engine description", widget: text }
+          - { name: format_details, label: "Conference format: extra sentences", widget: markdown, minimal: true, required: false, hint: "Appears after the automatic sentence 'will be held in person at ... from ...'. Typically describes pre-conference events." }
+
+      # ---------------------------------------------------------------- Overview
+      - name: home
+        label: "2. Overview (home page)"
+        file: content/home.yml
+        fields:
+          - name: alert
+            label: "Notice at top of page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: text, label: "Notice text", widget: string, required: false, hint: "Leave empty for no notice." }
+              - { name: style, label: Style, widget: select, options: [{ label: "Red (important)", value: warning }, { label: "Plain", value: info }], default: warning }
+          - { name: intro_heading, label: "Opening heading", widget: string }
+          - { name: intro_body, label: "Opening text", widget: markdown }
+          - { name: format_heading, label: "Format heading", widget: string }
+          - { name: theme_heading, label: "Theme heading", widget: string }
+          - { name: theme_body, label: "Theme text", widget: markdown }
+          - { name: show_cochairs, label: "Show the Co-Chairs box", widget: boolean, default: true }
+          - { name: show_sponsors, label: "Show the Sponsors section", widget: boolean, default: true }
+
+      # ---------------------------------------------------------------- Program
+      - name: program
+        label: "3. Program"
+        file: content/program.yml
+        fields:
+          - name: alert
+            label: "Notice at top of page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: text, label: "Notice text", widget: string, required: false }
+              - { name: style, label: Style, widget: select, options: [{ label: "Red (important)", value: warning }, { label: "Plain", value: info }], default: info }
+          - { name: heading, label: "Page heading", widget: string }
+          - { name: intro, label: "Introduction (optional)", widget: markdown, required: false }
+          - { name: coming_soon, label: "Message shown while there are no days yet", widget: string }
+          - name: days
+            label: Days
+            label_singular: Day
+            widget: list
+            summary: "{{fields.label}} - {{fields.date}}"
+            fields:
+              - { name: label, label: "Day label", widget: string, hint: "Example: Day 2" }
+              - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", picker_utc: true }
+              - name: groups
+                label: "Schedules on this day"
+                label_singular: Schedule
+                widget: list
+                summary: "{{fields.title}}"
+                hint: "Most days have one schedule. Add another for a separate event such as a pre-conference workshop."
+                fields:
+                  - { name: title, label: "Schedule title (optional)", widget: string, required: false }
+                  - { name: notice, label: "Red notice (optional)", widget: string, required: false, hint: "Example: INVITATION ONLY" }
+                  - name: rows
+                    label: "Rows"
+                    label_singular: Row
+                    widget: list
+                    summary: "{{fields.time}} - {{fields.session}}"
+                    fields:
+                      - { name: time, label: Time, widget: string, hint: "Example: 9:20am" }
+                      - { name: session, label: "Session", widget: markdown, minimal: true, buttons: [bold, italic, link], hint: "Use italics for titles. Press Enter twice for a new line." }
+                      - { name: room, label: Room, widget: string, required: false }
+              - name: keynote
+                label: "Keynote speaker for this day (optional)"
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: subtitle, label: "Title / affiliation", widget: string, required: false }
+                  - { name: photo, label: Photo, widget: image }
+                  - { name: photo_alt, label: "Photo description for screen readers", widget: string }
+                  - { name: bio, label: Biography, widget: markdown }
+          - name: paper_sessions
+            label: "Paper sessions"
+            label_singular: "Paper session"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Session name", widget: string, hint: "Example: Paper Session 1" }
+              - name: tracks
+                label: Tracks
+                label_singular: Track
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "Track title", widget: string }
+                  - { name: minutes, label: "Length in minutes", widget: number, required: false, value_type: int }
+                  - name: papers
+                    label: Papers
+                    label_singular: Paper
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: "Paper title", widget: string }
+                      - { name: authors, label: "Authors and affiliations", widget: text, hint: "Example: Jane Doe, John Roe (University of Somewhere)" }
+
+      # ---------------------------------------------------------------- Submissions
+      - name: submission
+        label: "4. Submissions (call for papers)"
+        file: content/submission.yml
+        fields:
+          - name: status
+            label: "Submission status"
+            widget: select
+            options:
+              - { label: "Coming soon (call for papers not open yet)", value: upcoming }
+              - { label: "Open (shows the How to Submit box)", value: open }
+              - { label: "Closed (red 'Submissions are Closed' notice)", value: closed }
+          - { name: alert_text, label: "Custom notice (optional, replaces the automatic one)", widget: string, required: false }
+          - name: how_to_submit
+            label: "How to Submit box (shown while status is Open)"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: deadline, label: Deadline, widget: string, hint: "Example: 5 pm PDT, Monday, March 26, 2027" }
+              - { name: system_name, label: "Submission system name", widget: string, required: false, hint: "Example: HotCRP" }
+              - { name: system_url, label: "Submission system link", widget: string, required: false }
+              - { name: notes, label: "Extra notes", widget: markdown, minimal: true, required: false }
+          - name: sections
+            label: "Page sections"
+            label_singular: Section
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading, widget: string, required: false }
+              - { name: body, label: Text, widget: markdown, required: false }
+
+      # ---------------------------------------------------------------- Registration
+      - name: registration
+        label: "5. Registration"
+        file: content/registration.yml
+        fields:
+          - name: alert
+            label: "Notice at top of page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: text, label: "Notice text", widget: string, required: false }
+              - { name: style, label: Style, widget: select, options: [{ label: "Red (important)", value: warning }, { label: "Plain", value: info }], default: warning }
+          - { name: intro, label: "Welcome text", widget: markdown }
+          - { name: register_url, label: "Registration link (optional)", widget: string, required: false, hint: "When filled in, a Register button appears." }
+          - { name: register_button_label, label: "Button label", widget: string, required: false }
+          - { name: fees_heading, label: "Fees heading", widget: string }
+          - { name: fees_intro, label: "Fees introduction", widget: markdown, required: false }
+          - name: fees
+            label: "Registration types and prices"
+            label_singular: "Registration type"
+            widget: list
+            summary: "{{fields.category}} {{fields.price}}"
+            fields:
+              - { name: category, label: "Type", widget: string, hint: "Example: Early Academic/Professional Registration" }
+              - { name: price, label: Price, widget: string, required: false, hint: "Example: $200" }
+              - { name: deadline, label: "Dates / deadline", widget: string }
+              - { name: description, label: Details, widget: text }
+          - { name: fees_footnote, label: "Note under the fee table", widget: markdown, required: false }
+          - name: sections
+            label: "Additional sections"
+            label_singular: Section
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: markdown }
+          - { name: show_cochairs_contact, label: "List co-chair e-mail addresses at the bottom", widget: boolean, default: false }
+
+      # ---------------------------------------------------------------- Location
+      - name: location
+        label: "6. Location & Hotels"
+        file: content/location.yml
+        fields:
+          - name: alert
+            label: "Notice at top of page"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: text, label: "Notice text", widget: string, required: false }
+              - { name: style, label: Style, widget: select, options: [{ label: "Red (important)", value: warning }, { label: "Plain", value: info }], default: info }
+          - name: blocks
+            label: "Page content (in order)"
+            label_singular: "Content block"
+            widget: list
+            typeKey: type
+            summary: "{{fields.heading}}{{fields.title}}{{fields.caption}}"
+            types:
+              - name: text
+                label: "Text section"
+                widget: object
+                fields:
+                  - { name: heading, label: "Heading (optional - leave empty to continue the previous section)", widget: string, required: false }
+                  - { name: body, label: Text, widget: markdown, hint: "Use Heading 3 / Heading 4 inside the text for sub-sections." }
+              - name: figure
+                label: "Picture with caption"
+                widget: object
+                fields:
+                  - { name: image, label: Picture, widget: image }
+                  - { name: alt, label: "Picture description for screen readers", widget: text, hint: "Describe what the picture shows (for example, a map and its route)." }
+                  - { name: caption, label: "Caption (optional)", widget: string, required: false }
+              - name: video
+                label: "YouTube video"
+                widget: object
+                fields:
+                  - { name: youtube_id, label: "YouTube video ID", widget: string, hint: "The part after v= in the video address, e.g. xOoh0Ggp0fo" }
+                  - { name: title, label: "Video description", widget: string }
+              - name: hotels
+                label: "Hotel list"
+                widget: object
+                fields:
+                  - { name: heading, label: Heading, widget: string }
+                  - { name: intro, label: "Introduction (optional)", widget: markdown, required: false }
+                  - name: hotels
+                    label: Hotels
+                    label_singular: Hotel
+                    widget: list
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { name: name, label: Name, widget: string }
+                      - { name: url, label: "Hotel website", widget: string, required: false }
+                      - { name: description, label: "Details (rates, booking link)", widget: markdown, required: false }
+                      - { name: address, label: "Address (one line per row)", widget: text, required: false }
+                      - { name: phone, label: Phone, widget: string, required: false }
+
+      # ---------------------------------------------------------------- Sponsorships
+      - name: sponsorships
+        label: "7. Sponsorships (levels and benefits)"
+        file: content/sponsorships.yml
+        fields:
+          - { name: intro, label: "Invitation text", widget: markdown }
+          - { name: show_levels, label: "Show the sponsorship levels table", widget: boolean, default: true, hint: "Switch off to hide the table while it is being updated. The levels below are kept." }
+          - { name: levels_heading, label: "Levels heading", widget: string }
+          - { name: levels_note, label: "Note above the table (optional)", widget: string, required: false }
+          - name: levels
+            label: "Sponsorship levels"
+            label_singular: Level
+            widget: list
+            summary: "{{fields.name}} {{fields.amount}}"
+            fields:
+              - { name: name, label: "Level name", widget: string }
+              - { name: amount, label: Amount, widget: string, hint: "Example: $5,000" }
+              - { name: limit, label: "Limit (optional)", widget: string, required: false, hint: "Example: Only 1" }
+              - { name: supports, label: "What it supports", widget: string }
+              - { name: benefits, label: "Recognition and benefits", widget: list, field: { name: benefit, label: Benefit, widget: string }, hint: "One benefit per row. **Bold** is allowed." }
+
+      - name: sponsors
+        label: "8. Sponsors (logos)"
+        file: content/sponsors.yml
+        fields:
+          - { name: heading, label: "Section heading", widget: string }
+          - { name: empty_message, label: "Message while there are no sponsors", widget: string }
+          - name: groups
+            label: "Sponsor groups"
+            label_singular: Group
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Group title", widget: string, hint: "Example: Founding Sponsor" }
+              - name: style
+                label: "Look"
+                widget: select
+                options:
+                  - { label: "Featured (colored box, one large logo)", value: featured }
+                  - { label: "Standard (list of logos)", value: standard }
+                default: standard
+              - name: sponsors
+                label: Sponsors
+                label_singular: Sponsor
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: logo, label: Logo, widget: image }
+                  - { name: alt, label: "Logo description for screen readers", widget: string, hint: "Example: Ivey School of Business Logo" }
+                  - { name: url, label: "Website (optional)", widget: string, required: false }
+
+      - name: committee
+        label: "9. Committees"
+        file: content/committee.yml
+        fields:
+          - name: cochairs
+            label: "Conference Co-Chairs"
+            label_singular: "Co-Chair"
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: affiliation, label: Affiliation, widget: string }
+              - { name: location, label: "City / location", widget: string, required: false }
+              - { name: photo, label: Photo, widget: image }
+              - { name: url, label: "Profile page link", widget: string }
+              - { name: email, label: "E-mail", widget: string, required: false }
+          - { name: program_committee_heading, label: "Program Committee heading", widget: string }
+          - { name: program_committee_note, label: "Message shown while the list is empty", widget: string, required: false }
+          - name: program_committee
+            label: "Program Committee members"
+            label_singular: Member
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: affiliation, label: Affiliation, widget: string }
+              - { name: role, label: "Role (optional)", widget: string, required: false, hint: "Example: Chair" }
+
+  # ----------------------------------------------------------------------------------------------------------------
+  - name: site
+    label: "Site-wide settings"
+    description: "Changes rarely. Menu and footer text."
+    files:
+      - name: navigation
+        label: "Menu (order, names, show/hide pages)"
+        file: content/navigation.yml
+        fields:
+          - name: items
+            label: "Menu items"
+            label_singular: "Menu item"
+            widget: list
+            summary: "{{fields.label}}"
+            hint: "Drag to reorder. Switch 'Visible' off to remove a page from the site until it is ready."
+            fields:
+              - name: page
+                label: Page
+                widget: select
+                options:
+                  - { label: "Overview", value: index }
+                  - { label: "Program", value: program }
+                  - { label: "Submissions", value: submission }
+                  - { label: "Registration", value: registration }
+                  - { label: "Location & Hotels", value: attendees }
+                  - { label: "Sponsorships", value: sponsorships }
+                  - { label: "Conference Committees", value: organization }
+              - { name: label, label: "Menu text", widget: string }
+              - { name: visible, label: Visible, widget: boolean, default: true }
+      - name: series
+        label: "Footer (mission, links to past conferences)"
+        file: content/series.yml
+        fields:
+          - { name: name, label: "Series name", widget: string }
+          - { name: site_url, label: "Web site address", widget: string }
+          - { name: logo, label: Logo, widget: image }
+          - { name: logo_alt, label: "Logo description for screen readers", widget: string }
+          - { name: mission, label: "Mission statement", widget: text }
+          - name: previous_editions
+            label: "Past conferences (oldest first)"
+            label_singular: "Past conference"
+            widget: list
+            summary: "{{fields.year}}"
+            hint: "After the conference is archived (a developer task), add its year here."
+            fields:
+              - { name: year, label: Year, widget: string }
+              - { name: url, label: "Address", widget: string }

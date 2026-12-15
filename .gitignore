@@ -1,1 +1,5 @@
+node_modules/
+_site/
+_check/
+_freeze/
 .DS_Store

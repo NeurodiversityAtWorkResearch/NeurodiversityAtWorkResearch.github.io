@@ -1,0 +1,154 @@
+alert:
+  text: ""
+  style: info
+blocks:
+  - type: text
+    heading: Conference venue
+    body: The 8th Neurodiversity at Work Research Conference will be held at PACCAR Hall at the [Foster School of Business](https://foster.uw.edu/) on the University of Washington Seattle campus.
+  - type: video
+    youtube_id: xOoh0Ggp0fo
+    title: "YouTube video: tour and overview of PACCAR Hall"
+  - type: text
+    heading: ""
+    body: |-
+      PACCAR Hall serves as a dynamic hub for the Foster School of Business, focusing on open architectural layouts that facilitate team brainstorming and active learning. The building is part of a broader campus design that prioritizes inclusive environments where students can transition between high energy collaboration and quiet reflection.
+
+      - **Collaborative Hub:** The facility features numerous open spaces and team rooms specifically designed for group workshops and business case analysis.
+      - **Neuroinclusive Features:** Design elements include dedicated "recharge" spaces to manage sensory needs and a library for focused, quiet research.
+      - **Social Connectivity:** The integrated Orin’s Cafe provides a centralized location for students to gather and decompress between academic sessions.
+      - **Inclusive Culture:** The Thaddeus Spratlen Lounge offers a specific campus sanctuary dedicated to celebrating diversity and fostering a sense of belonging.
+      - **Nature Integration:** Access to the nearby restored fountain and courtyard allows for mental breaks in a calming outdoor environment.
+      - **More information available in the video above! **
+
+      ### Directions to conference venue
+
+      There are several ways to get to the conference venue.
+
+      #### Driving or Rideshare Apps
+
+      If you choose to drive or use Uber/Lyft, use this address for the exact location: **PACCAR Hall, 4273 E Stevens Way NE, Seattle, WA 98195**.
+
+      #### Public Transport by Bus
+
+      When using [Metro Transit](https://www.kingcounty.gov/depts/transportation/metro.aspx), select **University of Washington Station** as the destination. [Find exact directions on Google Maps](https://www.google.com/maps/search/University+of+Washington+Station,+Seattle,+WA).
+
+      #### Sound Transit Link Light Rail
+
+      When using the Sound Transit [Link](https://www.soundtransit.org/) light rail, use **University of Washington Station** as the destination.
+
+      ### Conference venue parking
+
+      There are several visitor parking options (found below):
+
+      #### Burke Museum of Natural History and Culture
+
+      Visitor parking at the Burke is the closest to the venue—about a three-minute walk across the street. Address: **4301 Memorial Way Northeast, Seattle, WA 98105**.
+  - type: figure
+    image: /assets/media/burke-to-paccar-map.png
+    alt: "Overhead map of the UW campus: visitor parking (P) near the Burke Museum, a red walking path east across Memorial Way NE to PACCAR Hall on E Stevens Way NE, the conference venue"
+    caption: From Burke area visitor parking, follow the path across Memorial Way NE to **PACCAR Hall** (Foster School), on E Stevens Way NE.
+  - type: text
+    heading: ""
+    body: |-
+      #### Central Parking Garage
+
+      Central Parking Garage is about a five-minute walk to the conference venue (enter from 15th Ave NE or Memorial Way NE). Address: **1320 NE Campus Pkwy, Seattle, WA 98195**.
+  - type: figure
+    image: /assets/media/centralparkinggarage.png
+    alt: "Campus map: Central Parking Garage on 15th Ave NE near Cunningham Hall, with a red walking route east past Parrington and Denny Hall, ending at PACCAR Hall (the conference venue) near the Bank of America Executive Education Center"
+    caption: From the Central Parking Garage entrance on **15th Ave NE** (near Cunningham Hall), follow the highlighted route east past Parrington and Denny Hall to **PACCAR Hall**—the conference venue at the Foster School. [Open step-by-step walking directions in Google Maps](https://www.google.com/maps/dir/Central+Plaza+Garage,+Seattle,+WA/PACCAR+Hall,+4273+E+Stevens+Way+NE,+Seattle,+WA).
+  - type: text
+    heading: ""
+    body: Find more information about self-serve parking at the [University of Washington Seattle self-serve parking](https://transportation.uw.edu/park/visitor/self-serve) page.
+  - type: text
+    heading: Travel
+    body: |-
+      Seattle is served primarily by Seattle–Tacoma International Airport (SEA-TAC), a major international hub with nonstop flights from many U.S. cities and abroad. SEA-TAC is about 14 miles south of downtown Seattle and is well connected by light rail, rideshare, and taxis. A convenient alternative is Paine Field (PAE) in Everett, about 25 miles north of Seattle, which offers a smaller, quieter airport experience with limited nonstop flights to select West Coast and U.S. destinations. Some travelers also choose Bellingham International Airport (BLI) or Portland International Airport (PDX), depending on flight availability and price, and then continue to Seattle by train or car.
+
+      **GETTING to UW from SEA-TAC:** [Seattle–Tacoma International Airport (SEA)](https://www.portseattle.org/sea-tac) is approximately 15 miles from the University of Washington campus. The Link light rail runs directly from Sea-Tac Airport Station to University of Washington Station in about 45 minutes, with no transfers required, making it an easy and affordable option.
+  - type: text
+    heading: Accommodations
+    body: |-
+      We have curated several lodging options to meet your various needs and budgets, including **University of Washington housing** options. Please review the options below.
+
+      ### [University of Washington Accommodation Option](https://hfs.uw.edu/conference-services/conference-accommodations/)
+
+      Conference guests choosing this option will reside in double- or single-occupancy rooms with a private bathroom, in a modern residence hall; all rooms are furnished with twin-size beds, desks, bedding, towels, a small fan, and soap. Telephones providing conference guests with free local service are available at the Oliver Hall Conference Desk. University of Washington residence halls are passively ventilated and not air conditioned. The University of Washington is a pedestrian campus, and the residence halls are within a five- to fifteen-minute walk of most meeting facilities on campus and nearby attractions. Learn more about the offering on the [HFS conference accommodations](https://hfs.uw.edu/conference-services/conference-accommodations/) page. To book campus housing, sign in and reserve through the [UW conference housing registration (Iris sign-in)](https://washington.irisregistration.com/Form/7824).
+
+      University of Washington residence halls are designed for adult usage, and facilities are not childproof. Adults are responsible for the supervision of their children at all times.
+
+      **Campus housing parking:** Complimentary parking is not available. We encourage people to take advantage of public transportation in the area. Parking availability is limited and not guaranteed. Additional information regarding parking is available on the [UW Transportation Services](https://transportation.uw.edu/park/visitor) website.
+
+      We have two campus housing **rate** options, which depend on when you are planning to check in.
+
+      1. If you are planning to check in on Monday June 22nd and check out on Wed June 24th (the standard conference window), the rate would be $217.59 per person for a double occupancy room (if you are going to share the room with someone this is the rate per person) or $323.59 per person for a single occupancy room (if you plan to have your own space). This rate is for the entire stay (2 nights).
+      2. If you plan to check in on Sunday June 21st, the rate would be $295.09 per person for the double occupancy and $454.09 for the single occupancy room. Again, that rate is for the entire stay (3 nights).
+
+      **ADA accommodations:** For ADA accommodations, please contact Conference Services directly at [stayover@uw.edu](mailto:stayover@uw.edu).
+  - type: hotels
+    heading: Other Hotels
+    intro: ""
+    hotels:
+      - name: Silvercloud Hotel - University District
+        url: https://www.silvercloud.com/university/
+        description: This hotel is about one mile from the conference venue, toward the U District. The conference has secured a discounted rate starting at **$235 per day**. [Click here to book now](https://university.silvercloud.com/irmng/#/search?g=NEURO&o=NEURO) (group rate via the hotel booking page; use the hotel name link above for the property’s main site).
+        address: |-
+          5036 25th Ave NE
+          Seattle, WA 98105
+        phone: (206)526-5200 or (800)205-6940
+      - name: The Watertown Hotel - University District
+        url: https://www.staypineapple.com/watertown-hotel-seattle-wa
+        description: ""
+        address: |-
+          4242 Roosevelt Way NE
+          Seattle, WA, 98105
+        phone: (206)826-4242
+      - name: University Inn - University District
+        url: https://www.staypineapple.com/university-inn-seattle-wa
+        description: ""
+        address: |-
+          4140 Roosevelt Way NE
+          Seattle, WA, 98105
+        phone: (206)632-5055
+      - name: Graduate by Hilton
+        url: https://www.hilton.com/en/hotels/seagsgu-graduate-seattle/
+        description: ""
+        address: |-
+          4507 Brooklyn Ave NE
+          Seattle, WA 98105
+        phone: (206)634-2000
+  - type: text
+    heading: Things to Do at the UW Campus
+    body: |-
+      - **Suzzallo and Allen Libraries:** These cathedral-like reading rooms are a must-see for architecture lovers and offer a quiet escape from campus crowds.
+      - **The Quad:** In June, the Quad is green, lively, and perfect for relaxing, people-watching, or taking photos.
+      - **Drumheller Fountain:** This iconic spot offers one of the best views of Mount Rainier on clear summer days.
+      - **UW Waterfront Activities Center:** Rent kayaks or paddleboards and enjoy Lake Washington during Seattle’s best weather season.
+      - **Henry Art Gallery:** Located on campus, this contemporary art museum is a great cultural stop for visitors.
+      - **Husky Union Building (HUB):** Grab food, explore student spaces, and get a feel for everyday life at UW.
+  - type: text
+    heading: Things to Do in Seattle
+    body: |-
+      - Visit Pike Place Market to explore local produce, crafts, and the famous fish-throwing vendors.
+      - Take in panoramic views from the Space Needle and enjoy the nearby Seattle Center attractions.
+      - Stroll along the waterfront and check out the Seattle Aquarium or take a harbor cruise.
+      - Explore the Chihuly Garden and Glass exhibit showcasing stunning glass art installations.
+      - Walk through the Olympic Sculpture Park, a free outdoor park with art and waterfront views.
+      - Ride the Seattle Great Wheel on Pier 57 for a fun and scenic Ferris wheel experience.
+      - Discover local flavors and breweries in the Capitol Hill neighborhood, known for its lively culture.
+      - Enjoy a ferry ride to Bainbridge Island for charming shops, cafes, and seaside scenery.
+      - Visit the Museum of Pop Culture (MoPOP) to dive into music, film, and gaming exhibits.
+      - Relax at Kerry Park for a postcard-perfect view of downtown Seattle, the Space Needle, and Mount Rainier on clear days.
+  - type: text
+    heading: Fun facts about Seattle and UW
+    body: |-
+      - Seattle is known as the Emerald City because of its lush greenery, thanks to frequent rain and evergreen forests year round.
+      - The city is built on hills and once raised its entire street level in the late 1800s, creating what is now Seattle’s Underground.
+      - Pike Place Market is one of the oldest continuously operating public markets in the United States and is famous for flying fish.
+      - The Space Needle was built in just over a year for the 1962 World’s Fair and was once painted galaxy gold.
+      - Seattle has more houseboats than any other city in the country, many of which can be seen on Lake Union.
+      - Coffee culture runs deep here since Seattle is the birthplace of Starbucks, founded in 1971 near Pike Place.
+      - The University of Washington’s campus is often ranked among the most beautiful in the world, especially during cherry blossom season.
+      - UW Seattle’s Suzzallo Library is nicknamed the “Harry Potter library” because of its grand Gothic reading room.
+      - The UW campus sits directly on Lake Washington and offers stunning views of Mount Rainier on clear days.
+      - Seattle residents consume more apples than any other city in the U.S., a nod to Washington being the nation’s top apple producer.

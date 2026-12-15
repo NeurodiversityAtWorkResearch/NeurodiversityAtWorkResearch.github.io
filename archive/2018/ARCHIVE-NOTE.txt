@@ -1,0 +1,30 @@
+Archived copy of the 2018 Neurodiversity at Work Research Workshop/Conference web site.
+Source: Internet Archive (Wayback Machine) snapshot 20260615120408.
+Original addresses:
+https://ischool.uw.edu/events/2018/04/autism-work-research-workshop
+
+Pages saved:
+  index.html  <-  https://ischool.uw.edu/events/2018/04/autism-work-research-workshop
+  index.html  <-  https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?
+
+Supporting files saved: 92
+Problems:
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?nav=1 {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?nav=2 {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?nav=3 {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?nav=4 {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?nav=5 {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?drawer=toolkit {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?drawer=menu {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?audience=future-students {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?audience=current-students {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?audience=faculty-staff {'err': 404}
+MISSING PAGE https://ischool.uw.edu/events/2018/04/autism-work-research-workshop?audience=none {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/css/font/fontello.eot?16405879= {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/css/font/fontello.eot?16405879=#iefix {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/css/font/fontello.svg?16405879=#fontello {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/fonts/fontawesome/fa-brands-400.woff2 {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/fonts/fontawesome/fa-regular-400.woff2 {'err': 'giveup'}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/fonts/fontawesome/fa-solid-900.woff2 {'err': 404}
+MISSING https://ischool.uw.edu/themes/custom/uwischool/css/ie8.css {'err': 404}
+MISSING https://www.facebook.com/tr?id=372138129663538&ev=PageView&noscript=1 {'err': 403}

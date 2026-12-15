@@ -1,0 +1,3 @@
+{% if alertData and alertData.text %}
+<p class="alert alert-{{ alertData.style or 'warning' }}" role="status"><strong>{{ alertData.text | t }}</strong></p>
+{% endif %}

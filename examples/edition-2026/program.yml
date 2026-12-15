@@ -1,0 +1,235 @@
+alert:
+  text: ""
+  style: info
+heading: "{{short_title}} Program"
+coming_soon: The {{year}} program will be posted here once it is finalized.
+days:
+  - label: Day 1
+    date: "2026-06-22"
+    groups:
+      - title: Pre-Conference Workshop
+        notice: INVITATION ONLY
+        rows:
+          - time: 8:30am -4:00pm
+            session: |-
+              Neurodistinct Researcher Community
+
+              <span class="notice">INVITATION ONLY</span>
+
+              Details will be sent via email to participants.
+            room: Bloedel 070
+      - title: Main Conference Opening Event
+        rows:
+          - time: 5:00pm
+            session: Check-in
+            room: PCAR 3rd Floor
+          - time: 5:30pm
+            session: Welcome & Refreshments
+            room: PCAR 4th Floor Patio
+          - time: 5:45pm
+            session: |-
+              Opening Keynote
+              *Resilience at Scale: Building Neuroinclusive Systems in an Era of Disruption*
+              Neil Barnett, Chief Accessibility Officer at Microsoft
+            room: DEM 302/PCAR 294 overflow room
+          - time: 6:00pm
+            session: |-
+              Community Activity
+              *Threads of Change: A Community Art Installation for Adaptive Futures*
+            room: DEM 302/PCAR 294 overflow room
+          - time: 7:00pm
+            session: Evening Dinner on your own
+            room: ""
+    keynote:
+      name: Neil Barnett
+      subtitle: GM & Chief Accessibility Officer
+      photo: /assets/media/keynote-neil-barnett.png
+      photo_alt: Neil Barnett, keynote speaker
+      bio: |-
+        Neil Barnett is General Manager and Chief Accessibility Officer at Microsoft, where he leads the company's accessibility strategy across products, services, and policy.
+
+        With more than two decades at Microsoft, he has helped advance inclusive technology, customer support, and disability inclusion programs, including Microsoft's Autism Hiring Program and Enterprise Disability Answer Desk.
+
+        Neil partners with the disability community, customers, governments, and industry leaders to make accessibility more seamless, trusted, and built into technology from the start. He is especially focused on the role of AI in expanding opportunity, independence, and participation for people with disabilities.
+  - label: Day 2
+    date: "2026-06-23"
+    groups:
+      - rows:
+          - time: 8:30am
+            session: Check-in
+            room: PCAR 3rd Floor
+          - time: 9:00am
+            session: Neurodiversity at Work Research Conference Past, Present, and Future
+            room: DEM 302/PCAR 294 overflow room
+          - time: 9:20am
+            session: |-
+              Research Keynote
+              *Advancing the Evidence Base on Employment for Autistic Adults: Gaps, Opportunities, and Next Steps*
+              Dr. Julie Lounds Taylor
+            room: DEM 302/PCAR 294 overflow room
+          - time: 9:50am
+            session: |-
+              Keynote Response Panel 1:
+              *From Evidence to Threads: Shaping Adaptive Futures in Employment Research*
+            room: DEM 302/PCAR 294 overflow room
+          - time: 10:45am
+            session: Break
+            room: Snacks in DEM 302
+          - time: 11:00am
+            session: |-
+              Paper Session 1:
+              Track A: *Threads of Belonging: Culture, Allyship, and Inclusion in Neurodiverse Workplaces*
+              Track B: *Threads of Access: Pathways, Fit, and Sustainable Employment for Neurodivergent Talent*
+            room: PCAR 390 & PCAR 392
+          - time: 12:10pm
+            session: Lunch
+            room: PCAR 4th Floor Patio
+          - time: 1:30pm
+            session: |-
+              Panel #2:
+              *Threads of Technology: Co-Creating the Role of AI in Adaptive Futures*
+            room: DEM 302/PCAR 294 overflow room
+          - time: 2:30pm
+            session: Break
+            room: Snacks in DEM 302
+          - time: 2:45pm
+            session: |-
+              Paper & Poster Session 2:
+              Track A Papers: *Threads of Leadership: Navigating Strengths, Strain, and Neurodivergent Leadership Paths*
+              Track B Posters: *Threads in Motion: Emerging Research on Neurodiversity, Work, and Inclusion*
+            room: PCAR 390 & DEM 302
+          - time: 3:45pm
+            session: Break
+            room: Snacks in DEM 302
+          - time: 4:00pm
+            session: |-
+              Panel #3:
+              *Weaving Threads of Practice: Clinicians Advancing Neurodiversity Employment Research*
+            room: DEM 302/PCAR 294 overflow room
+          - time: 5:00pm
+            session: Wrap up for the day
+            room: DEM 302/PCAR 294 overflow room
+          - time: 6:30pm
+            session: |-
+              Conference Social Event
+              *A Taste of the Pacific Northwest*
+              Ivars Salmon House
+            room: Ivars Salmon House
+    keynote:
+      name: Julie Lounds Taylor, PhD
+      subtitle: Co-Director of the Center of Excellence in Developmental Disabilities at Vanderbilt University
+      photo: /assets/media/keynote-julie-lounds-taylor.jpg
+      photo_alt: Julie Lounds Taylor, PhD, keynote speaker
+      bio: |-
+        Julie Lounds Taylor, PhD is a Professor of Pediatrics at Vanderbilt University Medical Center, where she holds an Endowed Directorship in Autism Research. She is also Co-Director of Vanderbilt's University Center for Excellence in Developmental Disabilities.
+
+        Her program of research focused on understanding how to improve the transition to adulthood and adult outcomes for autistic individuals and their families. She has led a number of research projects focused on autistic adolescents and adults, including: understanding changes during the transition to adulthood, testing interventions to improve access to adult disability services, examining associations between aspects of community engagement and mental health; and investigating employment stability, including predictors of stability and consequences of instability.
+
+        Her research has been funded by the National Institutes of Health, the U.S. Department of Defense's Autism Research Program, and the U.S. Department of Education's Institute for Educational Sciences. A few key recent citations are included below:
+
+        Mueller, S., Libster, N., Sullivan, V., DaWalt, L.S., & Taylor, J.L. (published online Mar. 10, 2026). Associations between aspects of employment and psychological health among autistic adults. *Autism in Adulthood*. [https://doi.org/10.1177/25739581261418877](https://doi.org/10.1177/25739581261418877)
+
+        Moser, C., Adams, R., Zheng, S., Bishop, S., Taylor, J.L. (2026). Brief report: The vocational and educational activities of transition-aged autistic youth with low IQ. *Journal of Intellectual Disability Research*, 70, 218-224.
+  - label: Day 3
+    date: "2026-06-24"
+    groups:
+      - rows:
+          - time: 8:30am
+            session: Coffee and Light Breakfast Snacks
+            room: Snacks in DEM 302
+          - time: 8:50am
+            session: Opening Reflections and Instructions
+            room: DEM 302/PCAR 294 overflow room
+          - time: 9:00am
+            session: "*Weaving Threads, Finding Community: Sustaining and Transforming Inquiry in the Age of Disruption*"
+            room: DEM 302/PCAR 294 overflow room
+          - time: 10:00am
+            session: Break
+            room: Snacks in DEM 302
+          - time: 10:15am
+            session: |-
+              Paper Session 3:
+              Track A: *Threads of Interaction: Rethinking Communication, Camouflage, and Collaboration at Work*
+              Track B: *Threads of Support: Designing Accommodations, Interventions, and Systemic Change*
+            room: PCAR 390 & PCAR 392
+          - time: 11:50am
+            session: Pick up Your Lunch Box
+            room: DEM 302
+          - time: 12:00pm- 1:00pm
+            session: |-
+              *Weaving It Together: Reflections and Next Threads for Neurodiversity Employment*
+              Closing Discussion Over Lunch
+            room: DEM 302/PCAR 294 overflow room
+paper_sessions:
+  - title: Paper Session 1
+    tracks:
+      - title: "Track A: Threads of Belonging: Culture, Allyship, and Inclusion in Neurodiverse Workplaces"
+        minutes: 70
+        papers:
+          - title: "Universal Design as a Pathway to Belonging: Reimagining Workplace Inclusion for Neurodivergent Employees"
+            authors: Indu Garg (PhD Student, Utah State University)
+          - title: "Moving allies to action through play: Assessing the INteractive Tool for Empathy in NeuroTypicals (INTENT)"
+            authors: Sorrah Edwards-Thro, Precious McQuade, Yi Ting Huang, Jennifer Wessel (University of Maryland - College Park); Kathy Dow-Burger (University of Maryland, College Park); Andrew Begel, Morgan Evans (Carnegie Mellon University); Steven Isaacson (INTENT development team)
+          - title: "Exploring Employee Intentions to Stay: A narrative inquiry of global technology employees who are neurodivergent and not on the autism spectrum"
+            authors: Daneisha Brazzle
+      - title: "Track B: Threads of Access: Pathways, Fit, and Sustainable Employment for Neurodivergent Talent"
+        minutes: 60
+        papers:
+          - title: "The Path to Employment: Success enablers for Neurodivergent Job Seekers"
+            authors: Ruiqi Qin, Hala Annabi (University of Washington, iSchool)
+          - title: Identifying Job Profiles that Maximize Well-being for Workers with ADHD
+            authors: Erin M. Richard (Louisiana State University)
+          - title: "Sustainable Work for Adults with ADHD: Preliminary Evidence for a System Architecture Extension of the Job Demands-Resources Model"
+            authors: Tiffany Jameson (grit & flow); Mirit K. Grabarski, Martin Morales Arana, Paul Angelo Santos (Lakehead University, Thunder Bay, Ontario, Canada)
+  - title: Paper Session 2
+    tracks:
+      - title: "Track A: Threads of Leadership: Navigating Strengths, Strain, and Neurodivergent Leadership Paths"
+        minutes: 40
+        papers:
+          - title: Suppressible and Harnessable Symptoms in Leaders Diagnosed with ADHD
+            authors: Andrew Millin, Nathan J. Hiller, Hock-Peng Sin (Florida International University); Garrett Smith (Redemption Psychiatry)
+          - title: Out of the Frying Pan and Into the Fire?
+            authors: Debora Gottardello (University of Edinburgh)
+      - title: "Track B: Poster Session: Threads in Motion: Emerging Research on Neurodiversity, Work, and Inclusion"
+        minutes: 60
+        papers:
+          - title: "Centering Neurodivergent Individuals: From Program-Driven to Participant-Driven Systems"
+            authors: Dave Thompson (Vanderbilt University)
+          - title: Who Stays and Who Goes? Workforce Heterogeneity and Its Cultural Implications in Competitive Integrated Workplaces
+            authors: Dustin Weilbach, Sarah Wittman, Brian Petrucci (George Mason University)
+          - title: "Making the Invisible Visible: Supporting Neurodivergent Employees with Dysautonomia Through Wearable Technologies"
+            authors: Lida Ponce, Anika Binte Islam, Dustin Weilbach, Sarah Wittman, Vivian Genaro Motti (George Mason University)
+          - title: "Toward Brain-Healthy, Neuroinclusive Workplaces: Exploring the Intersection of Neurodiversity and Brain Capital"
+            authors: Maria Hasenhuttl, Sabrina Volpone (University of Texas at Dallas)
+          - title: "Incivility and Burnout: Are Victims with ADHD More Susceptible?"
+            authors: Brian Goldfeder (Hofstra University)
+          - title: Perceptions of Generative AI and Their Impact on Accessibility in Neurodiversity Research
+            authors: Rachel Bonnette, Valerie Sullivan (University at Buffalo, Department of Engineering Education)
+          - title: "Navigating the Double Disruption: Talent Retention Through Executive Function Coaching as a Support for Postpartum Mothers with ADHD Reentering the Workforce"
+            authors: Jamie Nadjari, Paige Porter (The How Skills)
+          - title: "NSF TTP-P: Video calling tools to enhance real-time alignment for remote teams"
+            authors: Shevaun Lewis (University of Maryland); Andrew Begel (Carnegie Mellon University); Susannah B.F. Paletz, Stephanie Valencia Valencia (University of Maryland)
+  - title: Paper Session 3
+    tracks:
+      - title: "Track A: Threads of Interaction: Rethinking Communication, Camouflage, and Collaboration at Work"
+        minutes: 95
+        papers:
+          - title: "Lost in Translation: Expert Perspectives on the Double Empathy Problem and Cross-Neurotype Communication in Workplace Settings"
+            authors: Nigel Newbutt, Daniela Alexandra Castano Lavado (Uni. of Florida); Miroslava Migovich, Davids Caudel, Timothy J. Vogus, Zalen Ingram, Keivan G. Stassun, Nilanjan Sarkar (Vanderbilt Uni.)
+          - title: "The Invisible Labor of Assimilation by Individuals with Stigmatized Identities: A Qualitative Study of Autistic Workers' Organizational Socialization"
+            authors: Young Ji Kim, Margot Plunkett (University of California, Santa Barbara)
+          - title: "Social Camouflaging Predicts Zoom Fatigue and Meeting Recovery in the Neurodivergent Workforce: Gender Moderates the Indirect Pathway"
+            authors: Grace Winder, Joseph Allen (The University of Utah)
+          - title: "Realizing Autistic Strengths in Teams: How Autonomy, Anxiety, and Attention Demand Constrain Participation and Recognition in Collaborative Work"
+            authors: Young Ji Kim, Anusha Srinivas, Ella Cabigting, Rebecca Foster, Margot Plunkett (University of California, Santa Barbara)
+      - title: "Track B: Threads of Support: Designing Accommodations, Interventions, and Systemic Change"
+        minutes: 90
+        papers:
+          - title: "Understanding ADHD Productivity in Construction Work: Toward AI-enabled VR Interventions"
+            authors: Zinat Ara (George Mason University); Behzad Esmaeili (Purdue University); Lap-Fai Yu, Sungsoo Ray Hong (George Mason University)
+          - title: How Accommodation Request Framing Shapes Managerial Decisions and Employee Outcomes
+            authors: Robert Chico, Emily Ma, Elijah Wee (University of Washington)
+          - title: "Doubly Marginalized, Doubly Prepared: Coping at the Intersection of Neurodivergence and Race"
+            authors: Debora Gottardello (University of Edinburgh)
+          - title: Circumstances of Systemic Change Work on Neurodiversity in Organizations
+            authors: Chloe Cameron (Ivey Business School)

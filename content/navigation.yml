@@ -1,0 +1,10 @@
+# NAVIGATION: the menu bar. Reorder, rename, or hide pages here.
+# A page that is not "visible" is not published at all (its address will not exist).
+items:
+  - { page: index, label: Overview, visible: true }
+  - { page: program, label: Program, visible: true }
+  - { page: submission, label: Submissions, visible: true }
+  - { page: registration, label: Registration, visible: true }
+  - { page: attendees, label: "Location & Hotels", visible: true }
+  - { page: sponsorships, label: Sponsorships, visible: true }
+  - { page: organization, label: Conference Committees, visible: true }

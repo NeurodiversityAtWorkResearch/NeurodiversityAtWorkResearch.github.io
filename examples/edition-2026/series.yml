@@ -1,0 +1,18 @@
+# SERIES: things that stay the same from year to year.
+name: Neurodiversity at Work
+site_url: https://ndatworkresearch.org
+logo: /assets/media/series-logo.png
+logo_alt: Neurodiversity at Work logo
+mission: >-
+  Our mission is to inspire and grow a community of researchers whose work will inform the creation of educational pathways that improve employment outcomes for neurodivergent people and transform the workplace to include and empower them.
+# Past editions, oldest first. The current edition is added automatically.
+# Every edition is a frozen copy stored in archive/ and served at /<year>/. 2018-2023 were saved from the Internet Archive.
+previous_editions:
+  - { year: "2018", url: "/2018/index.html" }
+  - { year: "2019", url: "/2019/index.html" }
+  - { year: "2021", url: "/2021/index.html" }
+  - { year: "2022", url: "/2022/index.html" }
+  - { year: "2023", url: "/2023/index.html" }
+  - { year: "2024", url: "/2024/index.html" }
+  - { year: "2025", url: "/2025/index.html" }
+  - { year: "2026", url: "/2026/index.html" }

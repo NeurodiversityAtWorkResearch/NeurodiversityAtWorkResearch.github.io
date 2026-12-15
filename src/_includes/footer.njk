@@ -1,0 +1,22 @@
+<footer class="site-footer">
+  <div class="footer-about">
+    <img src="{{ series.logo | asset }}" alt="{{ series.logo_alt }}" class="footer-logo">
+    <h2>{{ series.name }}</h2>
+    <p>{{ series.mission }}</p>
+  </div>
+  <div class="footer-links">
+    <h2>Series</h2>
+    <p>
+      Conferences:
+      {% for e in series.previous_editions -%}
+        <a href="{{ e.url }}">{{ e.year }}</a>,
+      {% endfor -%}
+      <a href="{{ series.site_url }}/">{{ edition.year }}</a>
+    </p>
+    <h2>Contact Us</h2>
+    {% for p in committee.cochairs %}
+    <p><a href="{{ p.url }}">{{ p.name }}</a>, {{ p.affiliation }}</p>
+    {% endfor %}
+    <p><a href="mailto:{{ edition.contact_email }}">{{ edition.contact_email }}</a></p>
+  </div>
+</footer>

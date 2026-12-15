@@ -1,0 +1,24 @@
+---
+layout: base.njk
+page_id: index
+slug: index.html
+page_title: Overview
+---
+{% set alertData = home.alert %}
+{% include "alert.njk" %}
+{% if edition.status == "over" %}<p class="alert alert-warning" role="status"><strong>This Year's Conference is Over</strong></p>{% endif %}
+
+<h2>{{ home.intro_heading }}</h2>
+<div class="prose">{{ home.intro_body | md | safe }}</div>
+
+<h2>{{ home.format_heading }}</h2>
+<div class="prose">
+  <p>The {{ edition.title }} will be held in person at {{ edition.venue_name }} in {{ edition.city }}, {{ edition.state }} {{ edition.country }}, from {{ edition.start_date | dateRange(edition.end_date) }}.</p>
+  {{ edition.format_details | md | safe }}
+</div>
+
+<h2>{{ home.theme_heading | t }}</h2>
+<div class="prose">{{ home.theme_body | md | safe }}</div>
+
+{% if home.show_cochairs %}{% include "cochairs.njk" %}{% endif %}
+{% if home.show_sponsors %}{% set showHeading = true %}{% include "sponsors.njk" %}{% endif %}

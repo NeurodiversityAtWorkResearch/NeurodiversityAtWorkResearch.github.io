@@ -1,0 +1,11 @@
+Archived copy of the 2019 Neurodiversity at Work Research Workshop/Conference web site.
+Source: Internet Archive (Wayback Machine) snapshot 20260614232902.
+Original addresses:
+https://www.microsoft.com/en-us/research/event/2nd-annual-autism-at-work-research-workshop/
+
+Pages saved:
+  index.html  <-  https://www.microsoft.com/en-us/research/event/2nd-annual-autism-at-work-research-workshop/
+
+Supporting files saved: 45
+Problems:
+MISSING https://www.microsoft.com/en-us/research/wp-content/themes/microsoft-research-theme/assets/fonts/MWFMDL2.svg {'err': 404}

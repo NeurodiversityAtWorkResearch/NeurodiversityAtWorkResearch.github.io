@@ -1,0 +1,31 @@
+---
+layout: base.njk
+page_id: organization
+slug: organization.html
+page_title: Conference Committees
+---
+<h2>Conference Co-Chairs</h2>
+<ul class="chairs-gallery">
+  {% for p in committee.cochairs %}
+  <li>
+    <img src="{{ p.photo | asset }}" alt="{{ p.name }}" class="chair-photo">
+    <p><strong>{{ p.name }}</strong><br>{{ p.affiliation }}<br>{{ p.location }}</p>
+  </li>
+  {% endfor %}
+</ul>
+
+<h2>{{ committee.program_committee_heading }}</h2>
+{% if committee.program_committee | hasItems %}
+<div class="table-scroll">
+<table class="committee">
+  <thead><tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr></thead>
+  <tbody>
+    {% for m in committee.program_committee %}
+    <tr><td>{{ m.name }}{% if m.role %} ({{ m.role }}){% endif %}</td><td>{{ m.affiliation }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="prose"><p>{{ committee.program_committee_note | t }}</p></div>
+{% endif %}

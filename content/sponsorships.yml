@@ -1,0 +1,83 @@
+# SPONSORSHIPS
+intro: |
+  We cordially invite you to support the {{ordinal}} Neurodiversity at Work Research Conference, co-sponsored by the University of Washington, Carnegie Mellon University, and the University of Maryland. The continued success and growth of our research community depend on the generous sponsorships of organizations committed to advancing Neurodiversity at Work!
+
+  We value your ongoing commitment to advancing employment opportunities and outcomes for the neurodivergent community. Sponsoring the Neurodiversity at Work Research Conference is one more tangible way to demonstrate your commitment. Your generosity will increase opportunities for this unique neurodiversity employment community to network, collaborate, and renew.
+
+  Please review the sponsorship options on this page to identify a level that is good for your organization. Once you are ready to sponsor this year’s conference, please contact Kathryn Dow-Burger at kdowburg@umd.edu for next steps.
+# Set to false to hide the table (the levels below are kept for when it is ready).
+show_levels: false
+levels_heading: Sponsorship Levels
+levels_note: "Levels and amounts carried forward from 2026 - confirm for {{year}}."
+levels:
+  - name: Founding
+    amount: "$10,000"
+    limit: Only 1
+    supports: Supports Neurodivergent Researchers Workshop & Scholarships
+    benefits:
+      - 4 complimentary registrations
+      - 1 pre-event social media post thanking top-tier sponsors
+      - "Sponsor recognition included in welcome remarks during the conference opening - **Founding gift to support ND researcher by..** and workshop opening and keynote address - **ND Workshop sponsored by**"
+      - Organization logo featured on sponsorship recognition signage around conference gathering spaces
+      - Organization logo and website featured on conference website
+      - Vendor table in onsite event
+  - name: Transformation
+    amount: "$7,000"
+    limit: ""
+    supports: Supports Neurodivergent Researchers Workshop & Networking Event
+    benefits:
+      - 3 complimentary registrations
+      - 1 pre-event social media post thanking top-tier sponsors
+      - "Sponsor recognition included in welcome remarks during the conference opening and keynote address - **ND Workshop sponsored by**"
+      - Organization logo featured on sponsorship recognition signage around conference gathering spaces
+      - Organization logo and website featured on conference website
+      - Vendor table in onsite event
+  - name: Legacy
+    amount: "$5,000"
+    limit: ""
+    supports: Supports Keynote Speaker and Conference Celebration Dinner
+    benefits:
+      - 3 complimentary registrations
+      - 1 pre-event social media post thanking top-tier sponsors
+      - "Sponsor recognition included in welcome remarks during the keynote address - **Keynote sponsored by..**"
+      - Organization logo featured on sponsorship recognition signage around conference gathering spaces
+      - Organization logo and website featured on conference website
+      - Vendor table in onsite event
+      - "Signage at Dinner - **Dinner Co-Sponsored by...**"
+      - Opportunity to provide 5-minute welcome remarks during social dinner event
+  - name: Champion
+    amount: "$3,000"
+    limit: ""
+    supports: Supports Meals & Refreshments
+    benefits:
+      - 2 complimentary registrations
+      - 1 pre-event social media post thanking top-tier sponsors
+      - Organization logo featured on sponsorship recognition signage around workshop gathering spaces
+      - Organization logo and website featured on conference website
+      - Sponsor sign displayed on one breakout room
+      - "**Logo on conference lanyards** - (limit 1)"
+      - "**Logo on tote** - (limit 1)"
+      - Vendor table in onsite event
+  - name: Professional
+    amount: "$2,000"
+    limit: ""
+    supports: Supports Conference Logistics & Space
+    benefits:
+      - 1 complimentary registration
+      - Organization logo featured on sponsorship recognition signage around workshop gathering spaces
+      - Organization logo and website featured on conference website
+      - Vendor table in onsite event
+  - name: Mentor
+    amount: "$1,000"
+    limit: ""
+    supports: Supports Travel Scholarships for Neurodivergent Early Career Researchers
+    benefits:
+      - 1 complimentary registration
+      - Organization logo and website featured on conference website
+      - Vendor table in onsite event
+  - name: Friend
+    amount: "$500"
+    limit: ""
+    supports: Supports Travel Scholarships for Neurodivergent Researchers
+    benefits:
+      - Organization logo and website featured on conference website

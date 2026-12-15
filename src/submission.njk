@@ -1,0 +1,35 @@
+---
+layout: base.njk
+page_id: submission
+slug: submission.html
+page_title: Submissions
+---
+{% if submission.alert_text %}
+<p class="alert alert-warning" role="status"><strong>{{ submission.alert_text | t }}</strong></p>
+{% elif submission.status == "closed" %}
+<p class="alert alert-warning" role="status"><strong>Submissions are Closed</strong></p>
+{% elif submission.status == "upcoming" %}
+<p class="alert alert-info" role="status"><strong>The {{ edition.year }} call for papers is coming soon</strong></p>
+{% endif %}
+
+{% for s in submission.sections %}
+  {% if s.heading or s.body %}
+  <section class="block">
+    {% if s.heading %}<h2>{{ s.heading | t }}</h2>{% endif %}
+    {% if s.body %}<div class="prose">{{ s.body | md | safe }}</div>{% endif %}
+  </section>
+  {% endif %}
+  {# The "How to Submit" box appears right after the Submission Format section, only while submissions are open #}
+  {% if loop.index == 3 and submission.status == "open" %}
+  {% set h = submission.how_to_submit %}
+  <section class="block how-to-submit">
+    <h2>How to Submit</h2>
+    <div class="prose">
+      <p>Submissions are DUE <strong>{{ h.deadline }}</strong>.</p>
+      {% if h.system_url %}<p>Papers should be submitted electronically to <a href="{{ h.system_url }}">{{ h.system_name or 'the submission site' }}</a>.</p>{% endif %}
+      {% if h.notes %}{{ h.notes | md | safe }}{% endif %}
+      <p>Questions regarding submissions should be directed to the conference co-chairs by email at <a href="mailto:{{ edition.contact_email }}">{{ edition.contact_email }}</a>.</p>
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}

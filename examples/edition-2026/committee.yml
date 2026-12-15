@@ -1,0 +1,69 @@
+cochairs:
+  - name: Hala Annabi
+    affiliation: University of Washington
+    location: Seattle, WA, USA
+    photo: /assets/media/hala-annabi.jpg
+    url: https://ischool.uw.edu/people/faculty/profile/hpannabi
+    email: hpannabi@uw.edu
+  - name: Andrew Begel
+    affiliation: Carnegie Mellon University
+    location: Pittsburgh, PA, USA
+    photo: /assets/media/andrew-begel.jpg
+    url: https://andrewbegel.com
+    email: abegel@cmu.edu
+  - name: Kathryn Dow-Burger
+    affiliation: University of Maryland Autism Research Consortium
+    location: College Park, MD, USA
+    photo: /assets/media/kathryn-dow-burger.jpg
+    url: https://hesp.umd.edu/facultyprofile/dow-burger/kathy
+    email: kdowburg@umd.edu
+program_committee_heading: Program Committee
+program_committee_note: ""
+program_committee:
+  - name: Andrew Begel
+    affiliation: Carnegie Mellon University
+  - name: Andrew Millin
+    affiliation: Florida International University
+  - name: Becca Colangelo
+    affiliation: Kennedy Krieger Institute
+  - name: Chloe Cameron
+    affiliation: Ivey Business School
+  - name: Christine Moeller
+    affiliation: University of Washington, iSchool
+  - name: Eleanor Loiacono
+    affiliation: William & Mary
+  - name: Elizabeth Follmer
+    affiliation: University of Washington, Bothell
+  - name: Elizabeth Garrison
+    affiliation: Temple University
+  - name: Hala Annabi
+    affiliation: University of Washington
+    role: Chair
+  - name: Ira Kraemer
+    affiliation: University of Maryland, College Park
+  - name: Jamie Nadjari
+    affiliation: The How Skills
+  - name: Karen Krainz-Edison
+    affiliation: The Ohio State University, Nisonger Center
+  - name: Kathryn Dow-Burger
+    affiliation: The University of Maryland
+  - name: Narinder Dhaliwal
+    affiliation: University of Washington, K-College Ed Consulting ASD & ADHD
+  - name: Nigel Newbutt
+    affiliation: University of Florida
+  - name: Niloofar Kalantari
+    affiliation: George Mason University
+  - name: Rachel Bonnette
+    affiliation: University at Buffalo
+  - name: Rob Austin
+    affiliation: Ivey Business School
+  - name: Shevaun Lewis
+    affiliation: University of Maryland, Autism Research Center
+  - name: Sungsoo Ray Hong
+    affiliation: George Mason University
+  - name: Tiffany Jameson
+    affiliation: Grit & Flow
+  - name: Tracy Powell-Rudy
+    affiliation: Integrate Autism Employment Advisors
+  - name: Vivian Genaro Motti
+    affiliation: George Mason University

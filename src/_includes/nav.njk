@@ -1,0 +1,10 @@
+<nav class="topnav" id="topnav" aria-label="Main">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="topnav-links">
+    <span class="nav-toggle-bars" aria-hidden="true">&#9776;</span> Menu
+  </button>
+  <ul id="topnav-links">
+    {%- for item in navigation.items %}{% if item.visible | string != "false" %}
+    <li><a href="{{ ('/' + item.page + '.html') | url }}"{% if item.page == page_id %} class="active" aria-current="page"{% endif %}>{{ item.label }}</a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+</nav>

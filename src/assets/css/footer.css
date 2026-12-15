@@ -1,0 +1,17 @@
+/* The site footer. Developer-owned. This ONE file styles the footer everywhere:
+   - on the current edition (linked from base.njk), and
+   - inside every archived edition (scripts/apply-footer.mjs copies it into each archived page).
+   The variables have fallbacks because archived pages do not define them. Sizes are in px, not rem, because archived pages set their own root font size. */
+.site-footer, .site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+.site-footer { overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 32px; background: var(--grey, #dfdfdf); padding: 24px 72px 32px; font-family: var(--sans, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif); }
+.footer-about { flex: 1 1 280px; max-width: 30%; min-width: 260px; }
+.footer-links { flex: 2 1 400px; }
+.footer-logo { width: 200px; display: block; margin-bottom: .5rem; }
+.site-footer h2 { font: 700 20px var(--sans, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif); color: var(--accent, #4c2e85); margin: 16px 0 8px; }
+.site-footer p { font: 17px/1.5 var(--sans, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif); margin: .4em 0; }
+.site-footer a { color: #1a1a1a; }
+.site-footer a:hover { color: var(--accent, #4c2e85); }
+@media (max-width: 1000px) { .site-footer { padding: 24px 32px 32px; } .footer-about { max-width: 40%; } }
+@media (max-width: 800px) { .footer-about { max-width: none; flex-basis: 100%; } }
+@media (max-width: 700px) { .site-footer { padding: 24px 20px; } .footer-about { max-width: none; } }
+@media (max-width: 600px) { .site-footer { padding: 20px 16px 28px; gap: 16px; } .footer-logo { width: 150px; } }

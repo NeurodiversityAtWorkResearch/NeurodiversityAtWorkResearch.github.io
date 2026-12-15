@@ -1,0 +1,23 @@
+# COMMITTEES: co-chairs appear on the Overview page, the Committees page, and the footer contact list.
+cochairs:
+  - name: Hala Annabi
+    affiliation: University of Washington
+    location: "Seattle, WA, USA"
+    photo: /assets/media/hala-annabi.jpg
+    url: https://ischool.uw.edu/people/faculty/profile/hpannabi
+    email: hpannabi@uw.edu
+  - name: Andrew Begel
+    affiliation: Carnegie Mellon University
+    location: "Pittsburgh, PA, USA"
+    photo: /assets/media/andrew-begel.jpg
+    url: https://andrewbegel.com
+    email: abegel@cmu.edu
+  - name: Kathryn Dow-Burger
+    affiliation: University of Maryland Autism Research Consortium
+    location: "College Park, MD, USA"
+    photo: /assets/media/kathryn-dow-burger.jpg
+    url: https://hesp.umd.edu/facultyprofile/dow-burger/kathy
+    email: kdowburg@umd.edu
+program_committee_heading: Program Committee
+program_committee_note: Program Committee members for 2027 - TBD.
+program_committee: []

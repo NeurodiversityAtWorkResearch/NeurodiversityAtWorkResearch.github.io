@@ -1,0 +1,19 @@
+year: "2026"
+ordinal: 8th
+title: Neurodiversity at Work Research Conference
+short_title: NWRC 2026
+status: over
+start_date: 2026-06-22
+end_date: 2026-06-24
+host_institution: University of Washington
+venue_name: the University of Washington campus
+city: Seattle
+state: Washington
+country: USA
+contact_email: info@ndatworkresearch.org
+accent_color: "#4c2e85"
+banner_image: /assets/media/banner.png
+banner_alt: Illustration of Seattle Skyline with 2026 Conference Information
+meta_description: Information about the {{ordinal}} Neurodiversity at Work Research Conference, taking place in {{city}}, WA.
+format_details: |
+  Pre-conference workshops and events will be held on June 22, 2026, and the main conference will begin on June 23 and 24, 2026.

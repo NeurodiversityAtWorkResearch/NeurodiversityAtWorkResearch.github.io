@@ -1,0 +1,26 @@
+/* TEAM */
+Content Lead: Doug Parry
+Location: Seattle, WA, USA
+
+Design Lead: Zack Keys
+Site: http://zackeys.com/
+Location: Seattle, WA, USA
+
+Developer Lead: Nicky West
+Location: Seattle, WA, USA
+GitHub: https://github.com/nickwest
+
+Developer: Eileen Koven
+Location: Seattle, WA, USA
+
+Developer: Elliot Forst
+Location: Seattle, WA, USA
+
+Developer: George Ng
+Location: Seattle, WA, USA
+
+
+/* SITE */
+Standards: HTML5, CSS3
+Components: Modernizr, jQuery
+Software: Drupal 8

@@ -1,0 +1,23 @@
+{
+  "name": "nwrc-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neurodiversity at Work Research Conference website (Eleventy + Sveltia CMS)",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node scripts/check.mjs",
+    "freeze": "node scripts/freeze.mjs",
+    "footer": "node scripts/apply-footer.mjs",
+    "new-edition": "node scripts/new-edition.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.3.3"
+  }
+}
