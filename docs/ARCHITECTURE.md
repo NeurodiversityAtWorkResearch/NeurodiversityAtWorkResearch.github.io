@@ -121,6 +121,6 @@ Details: [YEARLY-CHECKLIST.md](YEARLY-CHECKLIST.md).
 
 ## 11. Known gaps
 
-* **CMS repository is still a placeholder.** `src/admin/config.yml` has `backend.repo: OWNER/REPO`. Until it is set to `NeurodiversityAtWorkResearch/NeurodiversityAtWorkResearch.github.io`, the hosted CMS at `/admin/` cannot save to GitHub (local editing with `npm start` works). Editors also need write access or an OAuth helper (see ROLES.md).
+* **CMS sign-in:** `src/admin/config.yml` names this repository (`backend.repo`). Editors still need GitHub write access to it, or an OAuth helper (see ROLES.md); local editing with `npm start` needs no login.
 * `archive/2024/script.js` is missing from the original 2024 copy (harmless 404).
 * Archived 2018-2023 pages still load some third-party resources by URL; if those sites go away those parts will not render.

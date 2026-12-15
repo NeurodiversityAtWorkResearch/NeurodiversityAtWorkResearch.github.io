@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPO        # DEVELOPER: replace with the GitHub "owner/repository" that holds this project
+  repo: NeurodiversityAtWorkResearch/NeurodiversityAtWorkResearch.github.io   # the GitHub "owner/repository" that holds this project
   branch: main
   commit_messages:
     create: "Content: add {{collection}} \"{{slug}}\""
