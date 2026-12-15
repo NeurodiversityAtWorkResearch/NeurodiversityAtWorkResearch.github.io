@@ -15,9 +15,11 @@ Built with **[Eleventy](https://www.11ty.dev/)**, edited with **[Sveltia CMS](ht
 | `src/` | Page templates, layout partials, CSS, JS | Developer |
 | `src/admin/` | Sveltia CMS page and `config.yml` (the editing forms) | Developer |
 | `archive/` | Frozen past editions, copied to the site as published (plus a "Back to Home" button and the shared site footer, both added by script) | Nobody |
+| `editions/` | Future editions being prepared (drafts), one folder per year. Same format as `content/`; never public until promoted | Conference team, via the CMS at `/admin/<year>/` |
+| `templates/empty-edition/` | The blank starting point `npm run new-edition` copies | Developer |
 | `content-archive/` | Source text of frozen editions (created by `npm run freeze`) | Nobody |
 | `examples/edition-2026/` | The complete 2026 edition expressed in the new content format. A fully filled-in example and a regression test for the template | Developer |
-| `scripts/` | `check`, `freeze`, `new-edition` | Developer |
+| `scripts/` | `check`, `freeze`, `new-edition`, `promote`, `draft`, `footer` | Developer |
 | `docs/` | Documentation | Anyone |
 
 **Start here:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how it all fits together), [docs/ROLES.md](docs/ROLES.md) (who maintains what), [docs/EDITOR-GUIDE.md](docs/EDITOR-GUIDE.md) (for organizers), [docs/YEARLY-CHECKLIST.md](docs/YEARLY-CHECKLIST.md). **After changing something:** [docs/CHANGELOG.md](docs/CHANGELOG.md) says what to run (`npm run check`, `npm run footer`, ...) and lists the December 2026 changes.

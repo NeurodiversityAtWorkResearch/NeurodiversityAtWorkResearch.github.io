@@ -3,3 +3,4 @@ _site/
 _check/
 _freeze/
 .DS_Store
+_draft/

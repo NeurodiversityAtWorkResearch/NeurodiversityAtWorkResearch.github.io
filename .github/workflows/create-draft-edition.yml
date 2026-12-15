@@ -1,0 +1,36 @@
+# Start preparing a future edition without touching the live site: GitHub > Actions > "Create draft edition" > Run workflow.
+# Creates editions/<year>/ from the empty template (or a copy of the live edition) on branch draft-<year>.
+# Merge that branch, then edit the draft in the CMS at /admin/<year>/. The live edition (content/) is never changed.
+name: Create draft edition
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Year of the new edition, e.g. 2028"
+        required: true
+      carry_over:
+        description: "Start from a copy of the live edition (keeps co-chairs, wording, sponsorship levels) instead of the empty template"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run new-edition -- "${{ inputs.year }}" ${{ inputs.carry_over && '--carry-over' || '' }}
+      - name: Push branch
+        run: |
+          git config user.name "NWRC draft bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b "draft-${{ inputs.year }}"
+          git add -A
+          git commit -m "Create draft edition ${{ inputs.year }}"
+          git push origin "draft-${{ inputs.year }}"
+      - run: echo "Open a pull request from branch draft-${{ inputs.year }} and merge it. Then edit the draft at https://ndatworkresearch.org/admin/${{ inputs.year }}/ ." >> "$GITHUB_STEP_SUMMARY"

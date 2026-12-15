@@ -1,0 +1,10 @@
+# SUBMISSIONS (call for papers)
+# status: upcoming = "call for papers coming soon" | open = shows the "How to Submit" box | closed = red "Submissions are Closed" notice
+status: upcoming
+alert_text: ""            # optional: overrides the automatic notice
+how_to_submit:
+  deadline: TBD
+  system_name: ""
+  system_url: ""
+  notes: ""
+sections: []

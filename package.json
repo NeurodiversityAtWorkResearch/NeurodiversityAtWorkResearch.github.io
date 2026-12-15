@@ -10,7 +10,9 @@
     "check": "node scripts/check.mjs",
     "freeze": "node scripts/freeze.mjs",
     "footer": "node scripts/apply-footer.mjs",
-    "new-edition": "node scripts/new-edition.mjs"
+    "new-edition": "node scripts/new-edition.mjs",
+    "promote": "node scripts/promote.mjs",
+    "draft": "node scripts/draft.mjs"
   },
   "engines": {
     "node": ">=20"

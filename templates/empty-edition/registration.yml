@@ -1,0 +1,14 @@
+# REGISTRATION
+alert:
+  text: "Registration details for {{year}} - coming soon"
+  style: info
+intro: ""
+# Shows a button when a link is entered.
+register_button_label: Register now
+register_url: ""
+fees_heading: Registration Types and Pricing
+fees_intro: ""
+fees: []
+fees_footnote: ""
+sections: []
+show_cochairs_contact: false

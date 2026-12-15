@@ -32,6 +32,7 @@ Frozen ${year}:
   content-archive/${year}/  the text and pictures it was built from
 
 Next:
-  1. npm run new-edition -- <next year>     (resets content/ for the next conference and adds ${year} to the footer)
-  2. git add -A && git commit -m "Archive ${year}" && git push
+  1. npm run promote -- <next year>         (makes the prepared draft editions/<next year>/ the live edition; create it earlier with
+                                            npm run new-edition -- <next year>)
+  2. git add -A && git commit -m "Archive ${year} and start the next edition" && git push
 `);

@@ -1,0 +1,8 @@
+# LOCATION & HOTELS. Build the page from blocks, in any order.
+alert:
+  text: ""
+  style: info
+blocks:
+  - type: text
+    heading: Conference venue
+    body: Venue details, directions, parking, travel and hotel information will be posted here.

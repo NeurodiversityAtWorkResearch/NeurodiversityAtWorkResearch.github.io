@@ -1,0 +1,5 @@
+# SERIES OVERRIDES for this edition. The footer's name, mission and list of past conferences are shared by every edition
+# (they live in content/series.yml). Only list here what is different for THIS edition.
+# new-edition leaves the 2027 values in place until you set a new footer logo (the check will remind you).
+logo: ""
+logo_alt: ""

@@ -12,7 +12,9 @@ Commands are run in the project folder. `npm run check` and `npm run footer` nee
 | **The footer**: `src/_includes/footer.njk`, `src/assets/css/footer.css`, or the footer / co-chair / contact-email text in the CMS | `npm run footer`, then `npm run check` | The footer is copied into every archived edition. Without this the archives show an old footer. `npm run footer -- --check` only lists archived pages that are out of date. |
 | Templates, CSS, or JavaScript in `src/` (not the footer) | `npm start` and look at it, then `npm run check` | Only the current edition uses `src/`. Archives are never rebuilt. |
 | A new year's edition is over (freeze it) | `npm run freeze -- <year>` | Builds that edition, moves it to `archive/<year>/`, adds the Back to Home button and the shared footer. |
-| Starting the next edition | `npm run new-edition -- <next year>` (after freezing the previous year) | Resets `content/` and adds the frozen year to the footer. It also refreshes the footer on every archive. Then follow `docs/YEARLY-CHECKLIST.md`. |
+| Preparing a future edition (any time) | `npm run new-edition -- <year>` (add `--carry-over` to start from the live edition) | Creates `editions/<year>/` from the empty template. The live `content/` is not touched. Edit it at `/admin/<year>/`, preview with `npm run draft -- <year>`, and list what is missing with `npm run check -- editions/<year>`. |
+| Making the prepared edition live | `npm run freeze -- <old year>` then `npm run promote -- <year>` | Promote runs the draft's check, replaces `content/` with the draft, adds the old year to the footer and refreshes every archive's footer. Then follow `docs/YEARLY-CHECKLIST.md`. |
+| Added a field to the CMS forms (`src/admin/config.yml`) | Add it to `templates/empty-edition/` too, then `npm run check` | New editions start from that template; `check` warns if it is missing a field. |
 | The Back to Home button (`scripts/add-back-button.mjs`) | `node scripts/add-back-button.mjs` | Re-applies to every archive. Re-running is safe. |
 | A page inside `archive/<year>/` by hand (only when you must) | `npm run footer -- --check` | Confirms the footer is still current. Prefer not to edit archives by hand; see `docs/ARCHIVE.md`. |
 | Anything, ready to publish | `git add -A`, `git commit`, `git push` on `main` | Every push to `main` runs the **Build and deploy** workflow (check, build, publish to GitHub Pages). |
@@ -35,6 +37,14 @@ Publishing notes:
 * 2027 sponsorship page: contact is Kathryn Dow-Burger (kdowburg@umd.edu); the sponsorship levels table is hidden by the new `show_levels: false` setting (a boolean in the CMS). Set it to true when the table is ready.
 * New footer logo for 2027, made from the 2027 banner (`content/media/conference-logo-2027.png`). The ribbon was cleaned up and the outer infinity edge rebuilt from a fitted mathematical curve.
 * Footer styles moved into their own file, `src/assets/css/footer.css`, shared by the current edition and the archives. Sizes are in pixels so the footer looks the same on every page.
+
+### Future editions (added 2026-12-15, after the first publish)
+
+* New: `editions/<year>/` holds an edition being prepared. It cannot change the live edition because it is a separate folder, has its own CMS forms (`/admin/<year>/`, generated at build time) and is never published.
+* New: `templates/empty-edition/`, the blank starting point. `npm run new-edition -- <year>` copies it (`--carry-over` copies the live edition instead). `new-edition` no longer modifies `content/`.
+* New: `npm run promote -- <year>` makes a draft live after the old edition is frozen; `npm run draft -- <year>` previews a draft on port 8081; `npm run check -- editions/<year>` lists what a draft still needs.
+* Shared series settings (footer name, mission, list of past conferences) now live only in `content/series.yml`; a draft's `series.yml` holds just its overrides (the footer logo).
+* Workflows: new *Create draft edition*; *Start next edition* now freezes and promotes a prepared draft.
 
 ### Shared footer on every edition
 

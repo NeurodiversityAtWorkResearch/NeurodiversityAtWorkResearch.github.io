@@ -1,0 +1,10 @@
+# PROGRAM
+alert:
+  text: ""
+  style: info
+heading: "{{short_title}} Program"
+intro: ""
+# Shown instead of the schedule while "days" is empty.
+coming_soon: The {{year}} program will be posted here once it is finalized.
+days: []
+paper_sessions: []

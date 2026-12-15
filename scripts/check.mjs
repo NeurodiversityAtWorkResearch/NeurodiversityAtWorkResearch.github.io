@@ -1,12 +1,14 @@
 // Content and build checker.   Usage: npm run check            (checks content/)
+//                              npm run check -- editions/2028     (a draft edition: the output is its to-do list)
 //                              CONTENT_DIR=examples/edition-2026 npm run check
 // Safe for anyone to run. Prints a plain-English list of problems; exits 1 if any are found.
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { ROOT, loadContent, walk } from "./lib.mjs";
+import { ROOT, LIVE, TEMPLATE, load, loadContent, isDraftDir, walk } from "./lib.mjs";
 
-const CONTENT = process.env.CONTENT_DIR || "content";
+// Usage: npm run check [-- editions/2028]. With no argument it checks content/ (the live edition).
+const CONTENT = process.argv[2] || process.env.CONTENT_DIR || "content";
 const contentDir = path.join(ROOT, CONTENT);
 const problems = [], warnings = [];
 const bad = (m) => problems.push(m);
@@ -24,7 +26,10 @@ if (c.edition?.start_date && !String(c.edition.start_date).startsWith(String(c.e
 if (!/^#[0-9a-fA-F]{6}$/.test(c.edition?.accent_color || "")) bad("Conference facts: accent color must look like #661109.");
 
 // ---- 2. Every picture exists, and has a description for screen readers
+const draft = isDraftDir(contentDir);
+const liveYear = draft ? load(path.join(LIVE, "edition.yml")).year : null;
 const mediaFiles = new Set(fs.readdirSync(path.join(contentDir, "media")));
+if (draft) for (const f of fs.readdirSync(path.join(LIVE, "media"))) mediaFiles.add(f);   // a draft shares the live pictures (footer logo)
 const used = new Set();
 function checkImage(p, alt, where) {
   if (!p) return bad(`${where}: picture is missing.`);
@@ -40,7 +45,13 @@ for (const p of c.committee?.cochairs || []) checkImage(p.photo, p.name, `Co-cha
 for (const g of c.sponsors?.groups || []) for (const s of g.sponsors || []) checkImage(s.logo, s.alt || s.name, `Sponsor ${s.name}`);
 for (const d of c.program?.days || []) if (d.keynote) checkImage(d.keynote.photo, d.keynote.photo_alt, `Keynote ${d.keynote.name}`);
 for (const b of c.location?.blocks || []) if (b.type === "figure") checkImage(b.image, b.alt, "Location picture");
-for (const f of mediaFiles) if (!used.has(f)) warn(`Unused picture in media folder: ${f} (safe to delete).`);
+for (const f of mediaFiles) if (!used.has(f) && f !== ".gitkeep" && !(draft && !fs.existsSync(path.join(contentDir, "media", f)))) warn(`Unused picture in media folder: ${f} (safe to delete).`);
+
+if (draft) {
+  const liveSeries = load(path.join(LIVE, "series.yml"));
+  if (c.series?.logo === liveSeries.logo) bad("Footer logo: still the previous edition's logo. Upload this edition's logo (Site-wide settings > Footer logo for this edition).");
+}
+if (!(c.committee?.cochairs || []).length) bad("Committees: no co-chairs are listed.");
 
 // ---- 3. Menu
 const pages = ["index", "program", "submission", "registration", "attendees", "sponsorships", "organization"];
@@ -68,7 +79,8 @@ if (fs.existsSync(out)) {
     if (/\{\{|\}\}/.test(src.replace(/<script[\s\S]*?<\/script>/g, ""))) bad(`${rel}: contains an unfilled placeholder like {{ ... }}. Check spelling (allowed: year, ordinal, dates, city, state, venue, host, title, short_title).`);
     for (const m of src.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
       const t = m[1];
-      if (/^\/(20\d\d)\//.test(t)) { if (!fs.existsSync(path.join(ROOT, "archive", t.slice(1)))) bad(`${rel}: link to ${t} does not exist in archive/.`); continue; }
+      if (/^\/(20\d\d)\//.test(t)) { if (draft && t.startsWith(`/${liveYear}/`)) continue;   // the live edition is archived when it is frozen, just before promote
+        if (!fs.existsSync(path.join(ROOT, "archive", t.slice(1)))) bad(`${rel}: link to ${t} does not exist in archive/.`); continue; }
       const target = path.join(out, t.endsWith("/") ? t + "index.html" : t);
       if (!fs.existsSync(target)) bad(`${rel}: link or picture "${t}" points to nothing.`);
     }
@@ -77,6 +89,14 @@ if (fs.existsSync(out)) {
     if (imgs.length) bad(`${rel}: ${imgs.length} picture(s) without alt text.`);
   }
   fs.rmSync(out, { recursive: true, force: true });
+}
+
+if (CONTENT === "content") {   // keep templates/empty-edition/ in step with the editing forms
+  for (const f of fs.readdirSync(TEMPLATE).filter((x) => /\.ya?ml$/.test(x) && x !== "series.yml")) {
+    const have = fs.existsSync(path.join(contentDir, f)) ? Object.keys(load(path.join(contentDir, f)) || {}) : null;
+    const tpl = Object.keys(load(path.join(TEMPLATE, f)) || {});
+    if (have) for (const k of have) if (!tpl.includes(k)) warn(`templates/empty-edition/${f} is missing the field "${k}" that content/${f} has. Add it so new editions start with it.`);
+  }
 }
 
 if (warnings.length) console.log("Notes:\n" + warnings.map((w) => "  - " + w).join("\n") + "\n");

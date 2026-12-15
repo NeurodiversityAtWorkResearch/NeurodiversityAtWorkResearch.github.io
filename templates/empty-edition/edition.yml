@@ -1,0 +1,22 @@
+# EDITION: the facts about this year's conference. Typed once here, used everywhere on the site.
+# new-edition fills in year, ordinal, short_title, title, contact_email, country and accent_color. The rest is for you.
+year: ""
+ordinal: ""
+title: ""
+short_title: ""
+# "upcoming" = normal. "over" = adds a "This Year's Conference is Over" notice on the Overview page.
+status: upcoming
+start_date: ""
+end_date: ""
+host_institution: ""
+venue_name: ""
+city: ""
+state: ""
+country: ""
+contact_email: ""
+accent_color: ""
+banner_image: ""
+banner_alt: ""
+meta_description: Information about the {{ordinal}} Neurodiversity at Work Research Conference, taking place in {{city}}, {{state}}.
+# Extra sentences shown after the automatic "will be held in person at ... from ..." sentence.
+format_details: ""

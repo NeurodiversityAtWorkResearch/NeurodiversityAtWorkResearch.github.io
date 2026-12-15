@@ -1,6 +1,7 @@
 # One-click yearly rollover for a trained organizer: GitHub > Actions > "Start next edition" > Run workflow.
-# Freezes the finished edition into archive/<old year>/ and resets content/ for the next one,
+# Freezes the finished edition into archive/<old year>/ and makes the prepared draft (editions/<next year>/) the live edition,
 # on a new branch so nothing goes live until someone reviews and merges it.
+# The draft must already exist and pass its content check (see "Create draft edition"); otherwise this stops and changes nothing.
 name: Start next edition
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ on:
         description: "Year that just finished (frozen into archive/), e.g. 2027"
         required: true
       next_year:
-        description: "Year to start, e.g. 2028"
+        description: "Prepared draft to make live, e.g. 2028 (editions/2028 must exist)"
         required: true
 permissions:
   contents: write
@@ -23,8 +24,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: test -d "editions/${{ inputs.next_year }}" || (echo "editions/${{ inputs.next_year }} does not exist. Run the 'Create draft edition' workflow first." && exit 1)
       - run: npm run freeze -- "${{ inputs.finished_year }}"
-      - run: npm run new-edition -- "${{ inputs.next_year }}"
+      - run: npm run promote -- "${{ inputs.next_year }}"
       - name: Push branch
         run: |
           git config user.name "NWRC rollover bot"

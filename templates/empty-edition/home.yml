@@ -1,0 +1,11 @@
+# OVERVIEW (home page)
+alert:
+  text: ""
+  style: warning
+intro_heading: ""
+intro_body: ""
+format_heading: Conference Format
+theme_heading: Conference Theme - TBD
+theme_body: ""
+show_cochairs: true
+show_sponsors: true

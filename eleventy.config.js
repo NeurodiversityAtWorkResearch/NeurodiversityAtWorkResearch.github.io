@@ -13,8 +13,10 @@
 //   FREEZE_YEAR=2027     Build the current edition so that it works from /2027/ and write it to _freeze/2027/.
 //                        scripts/freeze.mjs wraps this and moves the result into archive/2027/.
 
+import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
+import { mergeSeries, isDraftDir, draftCmsConfig } from "./scripts/lib.mjs";
 import MarkdownIt from "markdown-it";
 
 const CONTENT_DIR = process.env.CONTENT_DIR || "content";
@@ -31,7 +33,12 @@ const parts = (iso) => {
 export default function (eleventyConfig) {
   // ---- Data: YAML files in the content folder become global data (edition, series, home, program, ...)
   // CORE_SCHEMA keeps 2027-06-21 as a plain string instead of turning it into a JS Date.
-  eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents, { schema: yaml.CORE_SCHEMA }));
+  // A draft edition (editions/<year>/) inherits the shared series settings; see mergeSeries() in scripts/lib.mjs.
+  eleventyConfig.addDataExtension("yml,yaml", (contents, filePath) => {
+    const data = yaml.load(contents, { schema: yaml.CORE_SCHEMA });
+    if (filePath && path.basename(filePath) === "series.yml" && isDraftDir(filePath)) return mergeSeries(data);
+    return data;
+  });
 
   // ---- Filters
   // Placeholders that editors can use inside any text: {{year}} {{ordinal}} {{dates}} {{city}} {{state}} {{venue}} {{host}} {{title}}
@@ -85,6 +92,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("slug", (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
 
   // ---- Files copied to the output untouched
+  // A draft edition can use the pictures the shared parts of the site use (such as the footer logo) from the live content/media.
+  if (isDraftDir(CONTENT_DIR)) eleventyConfig.addPassthroughCopy({ "content/media": "assets/media" });
   eleventyConfig.addPassthroughCopy({ [path.join(CONTENT_DIR, "media")]: "assets/media" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
@@ -92,6 +101,20 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ archive: "/" }); // /2024/, /2025/, /2026/ ... exactly as originally published
     eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
     eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" }); // CMS form definitions (not processed as a template)
+  }
+  // Normal build only: give every draft edition in editions/<year>/ its own editing forms at /admin/<year>/ (never a public page).
+  if (!FREEZE_YEAR && CONTENT_DIR === "content") {
+    eleventyConfig.on("eleventy.after", () => {
+      const root = path.resolve("editions");
+      if (!fs.existsSync(root)) return;
+      for (const e of fs.readdirSync(root, { withFileTypes: true })) {
+        if (!e.isDirectory() || !/^\d{4}$/.test(e.name)) continue;
+        const out = path.resolve(eleventyConfig.directories.output, "admin", e.name);   // honours --output=...
+        fs.mkdirSync(out, { recursive: true });
+        fs.writeFileSync(path.join(out, "config.yml"), draftCmsConfig(e.name));
+        fs.writeFileSync(path.join(out, "index.html"), fs.readFileSync("src/admin/index.html", "utf8").replace("<title>NWRC Content Manager</title>", `<title>NWRC Content Manager: ${e.name} draft</title>`));
+      }
+    });
   }
   eleventyConfig.addWatchTarget(CONTENT_DIR);
   if (FREEZE_YEAR) eleventyConfig.ignores.add("src/admin/**").add("src/404.njk");
