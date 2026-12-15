@@ -20,7 +20,7 @@ Built with **[Eleventy](https://www.11ty.dev/)**, edited with **[Sveltia CMS](ht
 | `scripts/` | `check`, `freeze`, `new-edition` | Developer |
 | `docs/` | Documentation | Anyone |
 
-**Start here:** [docs/ROLES.md](docs/ROLES.md) (who maintains what), [docs/EDITOR-GUIDE.md](docs/EDITOR-GUIDE.md) (for organizers), [docs/YEARLY-CHECKLIST.md](docs/YEARLY-CHECKLIST.md).
+**Start here:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how it all fits together), [docs/ROLES.md](docs/ROLES.md) (who maintains what), [docs/EDITOR-GUIDE.md](docs/EDITOR-GUIDE.md) (for organizers), [docs/YEARLY-CHECKLIST.md](docs/YEARLY-CHECKLIST.md). **After changing something:** [docs/CHANGELOG.md](docs/CHANGELOG.md) says what to run (`npm run check`, `npm run footer`, ...) and lists the December 2026 changes.
 
 ## Developer quick start
 ```bash
