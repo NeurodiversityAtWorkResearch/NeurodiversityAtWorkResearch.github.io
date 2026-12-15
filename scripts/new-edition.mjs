@@ -74,7 +74,8 @@ Created editions/${year}/ (${ordinal(nth)} edition) from ${carry ? "a copy of th
 The live site (content/, ${live.year}) was not touched.
 
 Next:
-  - Edit it in the CMS at https://ndatworkresearch.org/admin/${year}/ after you push it, or locally:  npm run draft -- ${year}
+  - Edit it in the CMS after you push it: open https://ndatworkresearch.org/admin/ and choose the ${year} draft
+    (or locally:  npm run draft -- ${year}  to preview it)
   - See what is still to do:   npm run check -- editions/${year}
   - When ${live.year} is over:  npm run freeze -- ${live.year}   and then   npm run promote -- ${year}
 `);

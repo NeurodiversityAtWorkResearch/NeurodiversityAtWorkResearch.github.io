@@ -3,7 +3,7 @@
 You do not need to know how to code. You will use a form-based editor.
 
 ## Signing in
-1. Open `https://ndatworkresearch.org/admin/`.
+1. Open `https://ndatworkresearch.org/admin/` (bookmark it). It lists the editions you can edit: choose **2027 (the live edition)**, or a **draft** for a future year. Past editions are frozen and cannot be edited.
 2. Choose **Sign in with GitHub**. (Your developer will tell you if a *personal access token* is needed instead.) You must have been given access to the repository first.
 
 ## Making a change

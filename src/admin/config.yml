@@ -1,4 +1,6 @@
-# Sveltia CMS configuration: defines the forms that conference organizers see at https://ndatworkresearch.org/admin/
+# Sveltia CMS configuration: defines the forms that conference organizers see at https://ndatworkresearch.org/admin/live/
+# (https://ndatworkresearch.org/admin/ is a generated landing page that links to the editor for every edition).
+# The same forms are reused for each draft edition at /admin/<year>/ with every content/ path rewritten to editions/<year>/.
 # MAINTAINED BY: a developer. If you add a field here you must also use it in a template under src/.
 # Every file listed here lives in content/ and is plain YAML, so Git keeps a full history of every change.
 

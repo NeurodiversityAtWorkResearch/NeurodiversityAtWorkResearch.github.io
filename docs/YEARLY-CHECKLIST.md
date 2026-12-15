@@ -10,7 +10,7 @@ You do not have to wait for the conference to end. Future editions are prepared 
 npm run new-edition -- 2028                 # blank template  (add --carry-over to start from the live edition)
 git add -A && git commit -m "Create draft 2028" && git push
 ```
-Edit the draft in the CMS at `https://ndatworkresearch.org/admin/2028/` (it has the same forms as `/admin/`). To see it as a web site: `npm run draft -- 2028` (http://localhost:8081/).
+Edit the draft in the CMS: open `https://ndatworkresearch.org/admin/` and choose the draft (it appears there once the draft is merged and deployed; its own address is `/admin/2028/`). It has the same forms as the live edition. To see it as a web site: `npm run draft -- 2028` (http://localhost:8081/).
 `npm run check -- editions/2028` prints what is still missing. Fill it in, in this order:
 1. *Conference facts*: dates, city, host, venue wording, banner picture, **banner description**. The accent colour starts as last year's.
 2. *Site-wide settings → Footer logo for this edition* (the check will not pass until you upload it).

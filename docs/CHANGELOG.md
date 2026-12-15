@@ -44,6 +44,7 @@ Publishing notes:
 * New: `templates/empty-edition/`, the blank starting point. `npm run new-edition -- <year>` copies it (`--carry-over` copies the live edition instead). `new-edition` no longer modifies `content/`.
 * New: `npm run promote -- <year>` makes a draft live after the old edition is frozen; `npm run draft -- <year>` previews a draft on port 8081; `npm run check -- editions/<year>` lists what a draft still needs.
 * Shared series settings (footer name, mission, list of past conferences) now live only in `content/series.yml`; a draft's `series.yml` holds just its overrides (the footer logo).
+* New: `/admin/` is now a landing page (generated at build time) listing the live edition and every draft, each with a link to its own editor. The live edition's editor moved to `/admin/live/`. **Update any bookmark of the old `/admin/` editor.**
 * Workflows: new *Create draft edition*; *Start next edition* now freezes and promotes a prepared draft.
 
 ### Shared footer on every edition

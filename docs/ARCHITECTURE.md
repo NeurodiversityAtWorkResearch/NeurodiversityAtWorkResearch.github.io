@@ -20,7 +20,7 @@ One site serves the live and past editions: the current edition at `/`, each pas
 | Templates | `src/*.njk`, `src/_includes/` | Page layouts (Nunjucks). Each page template reads the YAML. `base.njk` is the shared page shell; `footer.njk`, `nav.njk`, `blocks.njk` and others are partials. |
 | Styles and scripts | `src/assets/css/site.css`, `footer.css`, `src/assets/js/nav.js` | Look and feel. `footer.css` is separate on purpose (see section 6). |
 | Eleventy config | `eleventy.config.js` | Reads `content/` as global data, defines filters, decides what is copied to the output. |
-| CMS | `src/admin/index.html`, `src/admin/config.yml` | **Sveltia CMS**: the editing forms at `/admin/`. `config.yml` declares the fields for each YAML file. It commits edits to `main` through the GitHub API. |
+| CMS | `src/admin/live/index.html`, `src/admin/config.yml` | **Sveltia CMS**: the editing forms. `/admin/` is a landing page listing every edition; the live edition is edited at `/admin/live/`. `config.yml` declares the fields for each YAML file. It commits edits to `main` through the GitHub API. |
 | Draft editions | `editions/<year>/` | Future editions being prepared (section 9). Same files as `content/`; `series.yml` there holds only what differs for that edition (the footer logo). |
 | Empty template | `templates/empty-edition/` | The blank edition `new-edition` copies. Kept in step with the CMS forms; `npm run check` warns if it falls behind. |
 | Archive | `archive/<year>/` | Frozen editions (section 5). |
@@ -87,11 +87,11 @@ Placement: swaps out an existing `<footer>` (2024-2026); otherwise goes before `
 
 ## 7. Editing (CMS) flow
 
-1. An editor opens `https://ndatworkresearch.org/admin/` and signs in with GitHub.
+1. An editor opens `https://ndatworkresearch.org/admin/`, chooses an edition (the live one, or a draft), and signs in with GitHub.
 2. Sveltia shows forms defined in `src/admin/config.yml`. Saving commits the changed YAML or picture to `main`.
 3. The push triggers `deploy.yml`, which checks, builds and publishes. A failed check stops the deploy, so a bad edit never replaces the working site.
 4. Locally, `npm start` then `/admin/` with *Work with Local Repository* edits files on disk with no login.
-5. **Drafts have their own editor.** On every normal build an `eleventy.after` hook in `eleventy.config.js` writes `admin/<year>/index.html` and `config.yml` for each `editions/<year>/`. The config is `src/admin/config.yml` with every `content/` path rewritten to `editions/<year>/` (`draftCmsConfig()` in `scripts/lib.mjs`), so editing a draft in the CMS can only write inside that folder. These pages are private in practice (sign-in required) and the draft itself is never published.
+5. **One landing page, one editor per edition.** `/admin/` is generated on every build (`adminLandingHtml()` in `scripts/lib.mjs`): it lists the live edition and every draft, each linking to its own editor, plus the read-only archived years. The live edition's editor is at `/admin/live/`. Drafts have their own: on every normal build an `eleventy.after` hook in `eleventy.config.js` writes `admin/<year>/index.html` and `config.yml` for each `editions/<year>/`. The config is `src/admin/config.yml` with every `content/` path rewritten to `editions/<year>/` (`draftCmsConfig()` in `scripts/lib.mjs`), so editing a draft in the CMS can only write inside that folder. These pages are private in practice (sign-in required) and the draft itself is never published.
 
 If you add a field to `config.yml` you must also use it in a template, and the reverse.
 
@@ -110,7 +110,7 @@ If you add a field to `config.yml` you must also use it in a template, and the r
         │   (any time)  npm run new-edition -- 2028 [--carry-over]
         ▼
  editions/2028/                   blank template (or copy of 2027); content/ is not touched
-        │   edited in the CMS at /admin/2028/  or  npm run draft -- 2028
+        │   edited in the CMS at /admin/2028/ (listed on /admin/)  or  npm run draft -- 2028
         │   npm run check -- editions/2028   = to-do list
         │
         │   conference 2027 ends

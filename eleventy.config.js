@@ -3,7 +3,7 @@
 // MAINTAINED BY: a developer. Content editors never need to open this file.
 //
 // How the project is organised
-//   content/   -> everything the conference team edits (YAML text + media). Edited through Sveltia CMS at /admin/.
+//   content/   -> everything the conference team edits (YAML text + media). Edited through Sveltia CMS at /admin/live/ (/admin/ lists every edition).
 //   src/       -> templates, layouts, CSS, JS. Developer-owned.
 //   archive/   -> frozen "time capsule" copies of past editions. Never edited; copied to the site as-is.
 //
@@ -16,7 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import yaml from "js-yaml";
-import { mergeSeries, isDraftDir, draftCmsConfig } from "./scripts/lib.mjs";
+import { mergeSeries, isDraftDir, draftCmsConfig, adminLandingHtml } from "./scripts/lib.mjs";
 import MarkdownIt from "markdown-it";
 
 const CONTENT_DIR = process.env.CONTENT_DIR || "content";
@@ -100,11 +100,14 @@ export default function (eleventyConfig) {
   if (!FREEZE_YEAR) {
     eleventyConfig.addPassthroughCopy({ archive: "/" }); // /2024/, /2025/, /2026/ ... exactly as originally published
     eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
-    eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/config.yml" }); // CMS form definitions (not processed as a template)
+    eleventyConfig.addPassthroughCopy({ "src/admin/config.yml": "admin/live/config.yml" }); // CMS form definitions for the live edition (not processed as a template)
   }
-  // Normal build only: give every draft edition in editions/<year>/ its own editing forms at /admin/<year>/ (never a public page).
+  // Normal build only: write the /admin/ landing page, and give every draft edition in editions/<year>/ its own editing forms at /admin/<year>/ (never a public page).
   if (!FREEZE_YEAR && CONTENT_DIR === "content") {
     eleventyConfig.on("eleventy.after", () => {
+      const outRoot = path.resolve(eleventyConfig.directories.output);   // honours --output=...
+      fs.mkdirSync(path.join(outRoot, "admin"), { recursive: true });
+      fs.writeFileSync(path.join(outRoot, "admin", "index.html"), adminLandingHtml());   // /admin/ lists the live edition and every draft
       const root = path.resolve("editions");
       if (!fs.existsSync(root)) return;
       for (const e of fs.readdirSync(root, { withFileTypes: true })) {
@@ -112,7 +115,7 @@ export default function (eleventyConfig) {
         const out = path.resolve(eleventyConfig.directories.output, "admin", e.name);   // honours --output=...
         fs.mkdirSync(out, { recursive: true });
         fs.writeFileSync(path.join(out, "config.yml"), draftCmsConfig(e.name));
-        fs.writeFileSync(path.join(out, "index.html"), fs.readFileSync("src/admin/index.html", "utf8").replace("<title>NWRC Content Manager</title>", `<title>NWRC Content Manager: ${e.name} draft</title>`));
+        fs.writeFileSync(path.join(out, "index.html"), fs.readFileSync("src/admin/live/index.html", "utf8").replace("<title>NWRC Content Manager</title>", `<title>NWRC Content Manager: ${e.name} draft</title>`));
       }
     });
   }

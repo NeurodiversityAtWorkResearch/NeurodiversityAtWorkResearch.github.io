@@ -11,11 +11,11 @@ Built with **[Eleventy](https://www.11ty.dev/)**, edited with **[Sveltia CMS](ht
 
 | Folder | What | Who edits |
 |---|---|---|
-| `content/` | The current edition: YAML text files + `media/` pictures | Conference team, via the CMS at `/admin/` |
+| `content/` | The current edition: YAML text files + `media/` pictures | Conference team, via the CMS at `/admin/live/` |
 | `src/` | Page templates, layout partials, CSS, JS | Developer |
-| `src/admin/` | Sveltia CMS page and `config.yml` (the editing forms) | Developer |
+| `src/admin/` | Sveltia CMS page (`live/index.html`) and `config.yml` (the editing forms). The `/admin/` landing page and the draft editors are generated at build time | Developer |
 | `archive/` | Frozen past editions, copied to the site as published (plus a "Back to Home" button and the shared site footer, both added by script) | Nobody |
-| `editions/` | Future editions being prepared (drafts), one folder per year. Same format as `content/`; never public until promoted | Conference team, via the CMS at `/admin/<year>/` |
+| `editions/` | Future editions being prepared (drafts), one folder per year. Same format as `content/`; never public until promoted | Conference team, via the CMS at `/admin/<year>/` (start at `/admin/`, which lists every edition) |
 | `templates/empty-edition/` | The blank starting point `npm run new-edition` copies | Developer |
 | `content-archive/` | Source text of frozen editions (created by `npm run freeze`) | Nobody |
 | `examples/edition-2026/` | The complete 2026 edition expressed in the new content format. A fully filled-in example and a regression test for the template | Developer |
@@ -32,7 +32,7 @@ npm run check                # validates content/ and the build (also runs in CI
 CONTENT_DIR=examples/edition-2026 npm run build   # render the 2026 edition through today's template
 npm run build                # production build into _site/
 ```
-Editing the CMS locally: run `npm start`, open `http://localhost:8080/admin/` in Chrome or Edge, and choose **Work with Local Repository** (no login needed).
+Editing the CMS locally: run `npm start`, open `http://localhost:8080/admin/` in Chrome or Edge, pick the edition, and choose **Work with Local Repository** (no login needed).
 
 ### First-time setup of hosting (one time)
 1. Create the GitHub repository and push this folder to `main`.

@@ -3,7 +3,7 @@
 The site is split on purpose so that **people who know the conference never need to touch code, and developers never need to touch the content.**
 
 ```
-content/        <- conference team edits (through the CMS at /admin/)      text, dates, program, pictures
+content/        <- conference team edits (through the CMS: start at /admin/)      text, dates, program, pictures
 src/            <- developer edits                                         page layouts, styles, scripts
 src/admin/      <- developer edits                                         the CMS forms (config.yml)
 archive/        <- nobody edits                                            frozen time capsules of past years
@@ -12,7 +12,7 @@ scripts/, .github/, eleventy.config.js, package.json <- developer          build
 
 ## Part 1. What conference organizers and domain experts can own (no coding)
 
-Everything in `content/` is edited through forms in **Sveltia CMS** (`https://ndatworkresearch.org/admin/`). Every save becomes a Git commit, so nothing is ever lost and any change can be undone.
+Everything in `content/` is edited through forms in **Sveltia CMS** (`https://ndatworkresearch.org/admin/`, which lists every edition). Every save becomes a Git commit, so nothing is ever lost and any change can be undone.
 
 | Task | Where in the CMS | Notes |
 |---|---|---|
