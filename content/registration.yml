@@ -1,9 +1,9 @@
 # REGISTRATION
 alert:
-  text: "Registration details for {{year}} - coming soon"
+  text: "Registration details for {{year}} - coming in February"
   style: info
 intro: |
-  We cordially invite you to join us for the {{ordinal}} Neurodiversity at Work Research Conference, co‑sponsored by the University of Washington, Carnegie Mellon University, and the University of Maryland.
+  We cordially invite you to join us for the {{ordinal}} Neurodiversity at Work Research Conference, co-sponsored by the University of Washington, Carnegie Mellon University, and the University of Maryland.
 
   This year's conference is hosted by the University of Maryland. We are looking forward to welcoming you to {{city}}!
 # Shows a button when a link is entered.
